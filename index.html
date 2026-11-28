@@ -395,6 +395,134 @@
 
   .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: #1c1c1e; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .92rem; z-index: 130; box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: toastIn .25s ease-out both; white-space: nowrap; }
   @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  /* ---- etapa 1: menu embaixo, editor de escala, horas ---- */
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+  .tabbar button { flex: 1; max-width: 120px; border: 0; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: inherit; font-size: .68rem; font-weight: 600; padding: 4px 0; cursor: pointer; }
+  .tabbar button svg { width: 25px; height: 25px; }
+  .tabbar button.on { color: var(--accent); }
+  body.com-menu .wrap { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  body.com-menu .toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  body.com-menu #viewCal { min-height: calc(100vh - 140px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); min-height: calc(100dvh - 140px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  .aba-tit { margin: 4px 0 14px; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; }
+
+  .day { flex-direction: column; line-height: 1.05; }
+  .day small.tg { font-size: .62rem; line-height: 1; margin-top: 1px; font-weight: 600; }
+
+  .es-q { font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; margin: 2px 0 12px; text-wrap: balance; }
+  .es-op { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px; margin-bottom: 10px; border-radius: 16px;
+    border: 2px solid var(--border); background: var(--surface); color: var(--fg); font-family: inherit; cursor: pointer; }
+  .es-op.on { border-color: var(--accent); background: var(--accent-soft); }
+  .es-op b { display: block; font-size: 1.02rem; }
+  .es-op small { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .es-ic { width: 48px; height: 48px; flex: none; border-radius: 13px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; letter-spacing: -2px; }
+  .es-lbl { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 18px 0 8px; }
+  .es-pad { width: 100%; display: block; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--fg); font-family: inherit; cursor: pointer; }
+  .es-pad.on { border-color: var(--accent); background: var(--accent-soft); }
+  .es-pad b { font-size: .98rem; }
+  .es-strip { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .es-strip i { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .9rem; }
+  .es-strip i.d { background: var(--accent); color: #fff; }
+  .es-strip i.n { background: color-mix(in srgb, var(--accent) 55%, #000); color: #fff; }
+  .es-strip i.p { background: var(--accent); color: #fff; font-size: .64rem; font-weight: 700; }
+  .es-strip i.f { background: var(--surface-2); color: var(--muted); font-size: .58rem; font-weight: 700; }
+  .es-link { display: block; width: 100%; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: .92rem; padding: 8px; cursor: pointer; font-family: inherit; }
+  .es-seq { display: flex; gap: 6px; flex-wrap: wrap; }
+  .es-tk { width: 50px; height: 50px; border-radius: 12px; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800; cursor: pointer; font-family: inherit; line-height: 1; }
+  .es-tk small { font-size: .6rem; font-weight: 600; margin-top: 3px; }
+  .es-tk.D { background: var(--accent); color: #fff; }
+  .es-tk.N { background: color-mix(in srgb, var(--accent) 55%, #000); color: #fff; }
+  .es-tk.F { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--border); }
+  .es-tk.mais { background: transparent; color: var(--accent); border: 1.5px dashed var(--accent); font-size: 1.4rem; }
+  .es-hor { border-radius: 14px; background: var(--surface-2); padding: 6px 14px; }
+  .es-hor label { display: flex; align-items: center; gap: 10px; padding: 8px 0; margin: 0; font-size: .95rem; color: var(--fg); font-weight: 500; flex-wrap: wrap; }
+  .es-hor label + label { border-top: 1px solid var(--border); }
+  .es-hor label span { flex: 1; min-width: 80px; }
+  .es-hor input[type="time"] { width: auto; min-width: 110px; padding: 8px 10px; font-size: 1.05rem; font-weight: 700; }
+  .es-hor em { font-style: normal; font-size: .78rem; color: var(--muted); }
+  .es-dur { font-size: .85rem; color: var(--muted); padding: 6px 0 4px; border-top: 1px solid var(--border); }
+  .es-dur b { color: var(--fg); }
+  .es-res { border-radius: var(--radius); background: var(--accent-soft); padding: 14px 16px; margin-top: 16px; }
+  .es-res b { display: block; font-size: 1rem; }
+  .es-res span { display: block; color: var(--muted); font-size: .88rem; margin-top: 3px; }
+  .es-res .es-strip i.f { background: var(--bg); }
+
+  .m-hor { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .m-hor span { font-size: .9rem; color: var(--muted); }
+  .m-hor input[type="time"] { width: auto; min-width: 104px; padding: 8px 10px; font-weight: 700; }
+
+  .h-box { border-radius: var(--radius); background: var(--surface-2); padding: 14px 16px; margin-bottom: 10px; }
+  .h-box.h-noite { background: color-mix(in srgb, var(--accent) 50%, #000); color: #fff; }
+  .h-box.h-noite .h-sub, .h-box.h-noite .h-nota { color: rgba(255,255,255,.78); }
+  .h-sub { font-size: .86rem; color: var(--muted); }
+  .h-sub b { color: inherit; font-weight: 700; }
+  .h-box:not(.h-noite) .h-sub b { color: var(--fg); }
+  .h-big { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .h-bar { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 22%, transparent); overflow: hidden; margin: 10px 0 6px; }
+  .h-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .h-nota { font-size: .78rem; margin-top: 6px; }
+  .h-aviso { border-radius: 12px; background: #fff7e0; color: #6b4b00; font-size: .86rem; padding: 11px 13px; margin-bottom: 10px; }
+  .h-card { border-radius: var(--radius); border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 10px; }
+  .h-tit { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
+  .h-k { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); padding: 3px 0; }
+  .h-k b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .g-breve { border-radius: var(--radius); background: var(--surface-2); padding: 18px; color: var(--muted); }
+  .g-breve b { display: block; color: var(--fg); font-size: 1.05rem; margin-bottom: 4px; }
+
+  /* ---- etapa 2: ganhos ---- */
+  .g-tipo { font-size: .88rem; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .g-tipo b { color: var(--fg); }
+  .g-link { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: .88rem; cursor: pointer; padding: 2px 4px; font-family: inherit; }
+  .g-tot { border-radius: var(--radius); background: var(--accent); color: #fff; padding: 14px 16px; margin-bottom: 12px; }
+  .g-tot small { display: block; font-size: .74rem; font-weight: 700; opacity: .85; letter-spacing: .03em; }
+  .g-tot b { display: block; font-size: 2rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .g-tot span { display: block; font-size: .84rem; opacity: .92; }
+  .g-blk { border-radius: var(--radius); border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 10px; }
+  .g-h { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
+  .g-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: .93rem; flex-wrap: wrap; }
+  .g-row > span:first-child { flex: 1; min-width: 120px; }
+  .g-row small { color: var(--muted); font-size: .76rem; }
+  .g-q { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; font-weight: 600; }
+  .yn { display: inline-flex; border: 1px solid var(--border); border-radius: 11px; overflow: hidden; flex: none; }
+  .yn button { border: 0; padding: 8px 16px; font-weight: 700; font-size: .9rem; background: var(--surface); color: var(--fg); cursor: pointer; font-family: inherit; }
+  .yn button.on { background: var(--accent); color: #fff; }
+  .yn button.off { background: #6c6c70; color: #fff; }
+  .g-mini { font-size: .76rem; color: var(--muted); line-height: 1.4; margin: 2px 0 4px; }
+  .g-money { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--muted); }
+  .g-money input, .g-pct input { width: 110px; padding: 8px 10px; font-size: 1.02rem; font-weight: 700; text-align: right; }
+  .g-pct { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  .g-pct input { width: 74px; text-align: center; }
+  .g-card { border-radius: var(--radius); padding: 12px 16px; margin-bottom: 10px; color: #fff; }
+  .g-card.azul { background: var(--accent); }
+  .g-card.noite { background: color-mix(in srgb, var(--accent) 50%, #000); }
+  .g-card small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; letter-spacing: .03em; }
+  .g-card b { display: block; font-size: 1.7rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .g-card span { display: block; font-size: .82rem; opacity: .92; }
+  .g-warn { border-radius: 12px; background: #fff7e0; color: #6b4b00; font-size: .84rem; padding: 10px 12px; margin: 10px 0; }
+  .g-btn { width: 100%; margin-top: 10px; padding: 14px; border-radius: var(--radius); border: 0; background: var(--accent); color: var(--accent-fg); font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .g-btn.g-sec { background: var(--surface); color: var(--accent); border: 1px solid var(--border); }
+  .g-btn.perigo { background: var(--surface); color: var(--danger); border: 1px solid var(--border); }
+  .g-btns { display: flex; gap: 10px; }
+  .g-btns .g-btn { flex: 1; }
+  .g-mes-t { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .g-rec { border-radius: var(--radius); border: 1px solid var(--border); padding: 4px 14px; font-variant-numeric: tabular-nums; }
+  .g-l { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: .92rem; border-top: 1px dashed var(--border); }
+  .g-l:first-child { border-top: 0; }
+  .g-l span { color: var(--muted); }
+  .g-l b { white-space: nowrap; }
+  .g-l.neg b { color: var(--danger); }
+  .g-l.tt { font-size: 1.08rem; border-top: 2px solid var(--fg); }
+  .g-l.tt span { color: var(--fg); font-weight: 800; }
+  .ex-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 8px; }
+  .ex-dow { text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); }
+  .ex-d { aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--fg); font-size: .9rem; cursor: pointer; font-family: inherit; }
+  .ex-d.sel { background: var(--adj); color: #fff; font-weight: 700; }
+  .ex-d.esc { opacity: .35; cursor: default; }
+  .done.perigo-bg { background: var(--danger); }
 </style>
 
 <div class="splash" id="splash" aria-hidden="true">
@@ -413,9 +541,6 @@
         <span class="swatch" id="swSwatch"></span>
         <span class="nm" id="swName">Local</span>
         <span class="chev">▾</span>
-      </button>
-      <button class="icon-btn" id="openCfg" aria-label="Configurar local">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
 
@@ -464,35 +589,11 @@
       <div class="swatches" id="swatches"></div>
     </div>
     <div class="field">
-      <label>Modelos rápidos</label>
-      <div class="presets" id="presets"></div>
-    </div>
-    <div class="field">
       <label for="startDate">Data de início</label>
       <input type="date" id="startDate">
       <p class="hint">Pode ser a data do seu último plantão.</p>
     </div>
-    <div class="field">
-      <div class="cycle-row">
-        <div>
-          <label for="workDays">Dias de trabalho</label>
-          <div class="num-wrap">
-            <button data-t="work" data-d="-1" aria-label="menos">−</button>
-            <input type="number" id="workDays" min="1" max="60" inputmode="numeric">
-            <button data-t="work" data-d="1" aria-label="mais">+</button>
-          </div>
-        </div>
-        <div>
-          <label for="offDays">Dias de folga</label>
-          <div class="num-wrap">
-            <button data-t="off" data-d="-1" aria-label="menos">−</button>
-            <input type="number" id="offDays" min="0" max="60" inputmode="numeric">
-            <button data-t="off" data-d="1" aria-label="mais">+</button>
-          </div>
-        </div>
-      </div>
-      <p class="hint">Trabalha <b id="hintW">1</b> dia(s), folga <b id="hintO">1</b> dia(s) e repete. Ciclo de <b id="hintC">2</b> dias.</p>
-    </div>
+    <div class="field" id="cfgEscala"></div>
     <p class="st-erro" id="cfgErro"></p>
     <button class="done" id="doneCfg">Concluído</button>
     <button class="delete" id="delLoc" hidden>Excluir este local</button>
@@ -503,7 +604,7 @@
   <main id="viewStart" hidden>
     <div class="st-brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#1450ff"/><rect x="25" y="22" width="70" height="10" rx="5" fill="#fff"/><circle cx="38" cy="52" r="9.5" fill="#fff"/><circle cx="60" cy="52" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="82" cy="52" r="9.5" fill="#fff"/><circle cx="38" cy="74" r="9.5" fill="#fff"/><circle cx="60" cy="74" r="9.5" fill="#ffc83d"/><circle cx="82" cy="74" r="9.5" fill="#fff"/><circle cx="38" cy="96" r="9.5" fill="#fff"/><circle cx="60" cy="96" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="82" cy="96" r="9.5" fill="#fff"/></svg>meu plantão</div>
     <h1 class="st-title">Cadastre seu plantão</h1>
-    <p class="st-sub">Três informações e o seu calendário fica pronto. Outros locais você cadastra depois.</p>
+    <p class="st-sub">Leva menos de um minuto. Outros locais você cadastra depois.</p>
     <div class="field">
       <label for="stNome">Nome da unidade</label>
       <input type="text" id="stNome" placeholder="Ex: UBS Centro, Hospital Regional" autocomplete="off" maxlength="40">
@@ -513,15 +614,7 @@
       <input type="date" id="stData">
       <p class="hint">Pode ser a data do seu último plantão.</p>
     </div>
-    <div class="field">
-      <label>Formato da escala</label>
-      <div class="presets" id="stFormatos"></div>
-      <div class="st-custom" id="stCustom" hidden>
-        <div><span class="st-lbl">Dias de trabalho</span><div class="st-num"><button type="button" data-st="work" data-d="-1" aria-label="menos">−</button><span id="stWork">1</span><button type="button" data-st="work" data-d="1" aria-label="mais">+</button></div></div>
-        <div><span class="st-lbl">Dias de folga</span><div class="st-num"><button type="button" data-st="off" data-d="-1" aria-label="menos">−</button><span id="stOff">1</span><button type="button" data-st="off" data-d="1" aria-label="mais">+</button></div></div>
-      </div>
-    </div>
-    <div class="st-resumo" id="stResumo" hidden></div>
+    <div class="field" id="stEscala"></div>
     <button class="done" id="stConfirmar" disabled>Confirmar</button>
     <p class="st-erro" id="stErro"></p>
   </main>
@@ -601,6 +694,59 @@
     <button class="done" id="ajCta" type="button"></button>
     <p class="credit">Aplicativo desenvolvido por Rafael Rabelo</p>
   </main>
+
+  <!-- GANHOS -->
+  <main id="viewGanhos" hidden>
+    <h1 class="aba-tit">Ganhos</h1>
+    <div class="cal-nav">
+      <button id="gPrev" aria-label="Mês anterior">‹</button>
+      <span class="month" id="gMes"></span>
+      <button id="gNext" aria-label="Próximo mês">›</button>
+    </div>
+    <div id="gConteudo"></div>
+  </main>
+
+  <!-- EXTRATO -->
+  <main id="viewExtrato" hidden>
+    <div class="screen-top">
+      <button class="back" id="exVoltar">‹ Ganhos</button>
+      <h2>Extrato</h2>
+    </div>
+    <div id="exConteudo"></div>
+  </main>
+
+  <!-- HORAS -->
+  <main id="viewHoras" hidden>
+    <h1 class="aba-tit">Horas</h1>
+    <div class="cal-nav">
+      <button id="hPrev" aria-label="Mês anterior">‹</button>
+      <span class="month" id="hMes"></span>
+      <button id="hNext" aria-label="Próximo mês">›</button>
+    </div>
+    <div id="hConteudo"></div>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" hidden>
+  <button type="button" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
+  <button type="button" data-tab="ganhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6M12 6.5v1.5M12 16v1.5"/></svg>Ganhos</button>
+  <button type="button" data-tab="horas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horas</button>
+  <button type="button" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</button>
+</nav>
+
+<!-- LANÇAR EXTRAS -->
+<div class="modal-back" id="gExtraBack" hidden><div class="modal" role="dialog" aria-modal="true" id="gExtra"></div></div>
+
+<!-- CONFIRMAR (salvar ou apagar extrato) -->
+<div class="modal-back" id="gConfBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="gConfTit"></h3></div>
+    <p class="m-status" id="gConfTxt"></p>
+    <div class="m-actions">
+      <button class="m-remove" id="gConfNao" type="button" style="color:var(--fg)">Agora não</button>
+      <button class="done" id="gConfOk" type="button">Salvar</button>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL DE AJUSTE -->
@@ -620,6 +766,7 @@
       <option value="remarcado">Plantão remarcado — mudou de data</option>
     </select>
     <div id="mFields"></div>
+    <div id="mHoras"></div>
     <div class="m-actions">
       <button class="m-remove" id="mRemove" hidden>Remover</button>
       <button class="done" id="mSave">Salvar</button>
@@ -712,13 +859,7 @@
     return COLORS[state.locais.length % COLORS.length];
   }
 
-  function isWork(loc, y, m, d) {
-    if (!loc || !loc.start) return false;
-    var cycle = loc.work + loc.off; if (cycle <= 0) return false;
-    var diff = Math.round((Date.UTC(y, m, d) - dateFromStr(loc.start)) / DAY);
-    var pos = ((diff % cycle) + cycle) % cycle;
-    return pos < loc.work;
-  }
+  function isWork(loc, y, m, d) { return turnoDia(loc, y, m, d) !== null; }
   function baseForKey(loc, k) { var q = keyParts(k); return isWork(loc, q.y, q.m, q.d); }
 
   // resultado do dia considerando ajustes
@@ -734,7 +875,7 @@
   ["switcher","swSwatch","swName","monthLabel","daysGrid","dowRow","countLine","legend","tapHint",
    "viewCal","viewLoc","viewCfg","locList","cfgTitle","locName","swatches","presets",
    "startDate","workDays","offDays","hintW","hintO","hintC","delLoc",
-   "modalBack","mTitle","mStatus","mTipo","mFields","mRemove","mSave","mClose","cfgErro","viewStart","viewPerfil","viewEdit","viewAjuda","stNome","stData","stFormatos","stCustom","stWork","stOff","stResumo","stConfirmar","stErro","pfVoltar","pfAvatar","pfAvatarIn","pfNome","pfCargos","pfEditar","pfLocais","pfAjuda","edCancelar","edSalvar","edAvatar","edAvatarIn","edFoto","edRemFoto","edNome","edCargos","edCargoIn","edCargoAdd","ajVoltar","ajConteudo","ajCta","crop","cropArea","cropImg","cropZoom","cropCancelar","cropUsar","fotoInput","confBack","confCancelar","confApagar","toast"].forEach(function (id) { el[id] = document.getElementById(id); });
+   "modalBack","mTitle","mStatus","mTipo","mFields","mRemove","mSave","mClose","cfgErro","viewStart","viewPerfil","viewEdit","viewAjuda","stNome","stData","stFormatos","stCustom","stWork","stOff","stResumo","stConfirmar","stErro","pfVoltar","pfAvatar","pfAvatarIn","pfNome","pfCargos","pfEditar","pfLocais","pfAjuda","edCancelar","edSalvar","edAvatar","edAvatarIn","edFoto","edRemFoto","edNome","edCargos","edCargoIn","edCargoAdd","ajVoltar","ajConteudo","ajCta","crop","cropArea","cropImg","cropZoom","cropCancelar","cropUsar","fotoInput","confBack","confCancelar","confApagar","toast","tabbar","viewGanhos","viewHoras","hMes","hConteudo","mHoras","gMes","gConteudo","gExtraBack","gExtra","exConteudo","exVoltar","gConfBack","gConfTit","gConfTxt","gConfNao","gConfOk","viewExtrato"].forEach(function (id) { el[id] = document.getElementById(id); });
 
   DOW.forEach(function (d) { var s = document.createElement("div"); s.className = "dow"; s.textContent = d; el.dowRow.appendChild(s); });
 
@@ -777,7 +918,8 @@
         });
         if (hit.length === 1) {
           cell.classList.add("work");
-          if (adjDay) { cell.classList.add("adj"); anyAdjusted = true; } else cell.style.background = hit[0].cor;
+          if (adjDay) { cell.classList.add("adj"); anyAdjusted = true; }
+          else { var tn1 = turnoDia(hit[0], y, m, d); cell.style.background = tn1 === "N" ? corNoite(hit[0].cor) : hit[0].cor; marcaTurno(cell, tn1); }
           totalShifts++;
         } else if (hit.length >= 2) {
           cell.classList.add("work", "conflict");
@@ -797,7 +939,8 @@
           else { cell.classList.add("adj-off"); anyAdjOff = true; }
           markAdj(info2.adj, info2.work);
         } else if (info2.work) {
-          cell.classList.add("work"); cell.style.background = activeLoc.cor; totalShifts++;
+          var tn2 = turnoDia(activeLoc, y, m, d);
+          cell.classList.add("work"); cell.style.background = tn2 === "N" ? corNoite(activeLoc.cor) : activeLoc.cor; marcaTurno(cell, tn2); totalShifts++;
         }
         cell.classList.add("clickable");
         (function (dd) { cell.addEventListener("click", function () { openDayModal(y, m, dd); }); })(d);
@@ -824,6 +967,11 @@
     if (!dicaVista) dicaVista = state.locais.some(function (l) { return l.adj && Object.keys(l.adj).length > 0; });
     el.tapHint.textContent = dicaVista ? "" : "Teve permuta, extra ou mudança? Toque no dia para registrar.";
     el.tapHint.hidden = dicaVista;
+  }
+
+  function marcaTurno(cell, tn) {
+    if (tn !== "D" && tn !== "N") return;
+    var g = document.createElement("small"); g.className = "tg"; g.textContent = tn === "D" ? "☀" : "☾"; cell.appendChild(g);
   }
 
   function adjLabel(adj, work) {
@@ -859,7 +1007,13 @@
       s.appendChild(dot); s.appendChild(document.createTextNode(text)); el.legend.appendChild(s);
     }
     if (all) { state.locais.forEach(function (l) { item(l.cor, null, l.nome); }); }
-    else if (activeLoc) { item(activeLoc.cor, null, "Plantão"); }
+    else if (activeLoc) {
+      if (activeLoc.modo === "alterna" && activeLoc.seq) {
+        var sq = activeLoc.seq.join("");
+        if (/D/.test(sq)) item(activeLoc.cor, null, "☀ Dia" + faixaHor(horarioDe(activeLoc, "D")));
+        if (/N/.test(sq)) item(corNoite(activeLoc.cor), null, "☾ Noite" + faixaHor(horarioDe(activeLoc, "N")));
+      } else item(activeLoc.cor, null, "Plantão" + faixaHor(horarioDe(activeLoc, "P")));
+    }
     Object.keys(adjLabels).forEach(function (lbl) { item(null, adjLabels[lbl], lbl); });
     if (anyConflict) item(null, "conflict", "Dois no mesmo dia");
     item(null, "today", "Hoje (" + todayStatus(all, activeLoc) + ")");
@@ -876,11 +1030,14 @@
     var adj = loc.adj[key] || null;
     modalCtx = { loc: loc, key: key, base: base, adj: adj };
     el.mTitle.textContent = "Ajustar " + d + " de " + MESES[m] + (state.activeId === "todos" ? " · " + loc.nome : "");
-    var st = "Pela escala: <b>" + (base ? "Plantão" : "Folga") + "</b>.";
+    var tnM = turnoDia(loc, y, m, d), hpM = tnM ? horarioDe(loc, tnM) : null;
+    var st = "Pela escala: <b>" + (tnM === "D" ? "Plantão de dia" : tnM === "N" ? "Plantão de noite" : tnM ? "Plantão" : "Folga") + "</b>" +
+      (hpM ? " · " + fmtHora(hpM.ini) + " às " + fmtHora(hpM.fim) + (viraDia(hpM) ? " do dia seguinte" : "") + " (" + fmtDur(duracaoMin(hpM)) + ")" : "") + ".";
     if (adj) st += " Ajuste atual: <b>" + esc(adj.nota || "") + "</b>.";
     el.mStatus.innerHTML = st;
     el.mTipo.value = adj ? adj.tipo : "";
     renderFields(el.mTipo.value);
+    renderHorasDia();
     el.mRemove.hidden = !adj;
     el.modalBack.hidden = false;
   }
@@ -915,6 +1072,26 @@
       if (el.mFields.querySelector("#mTroca") && a.link) el.mFields.querySelector("#mTroca").value = a.link;
       if (el.mFields.querySelector("#mNova") && a.link) el.mFields.querySelector("#mNova").value = a.link;
     }
+  }
+
+  function renderHorasDia() {
+    if (!modalCtx) { el.mHoras.innerHTML = ""; return; }
+    var loc = modalCtx.loc, k = modalCtx.key, q = keyParts(k), tipo = el.mTipo.value;
+    var info = dayInfo(loc, q.y, q.m, q.d);
+    var mostra = tipo === "extra" || (tipo === "" && info.work) || (tipo === "permuta" && modalCtx.adj && modalCtx.adj.trabalha);
+    if (!mostra) { el.mHoras.innerHTML = ""; return; }
+    var pad = horarioPadraoDia(loc, q.y, q.m, q.d);
+    var atual = (loc.horas && loc.horas[k]) || pad || { ini: "", fim: "" };
+    el.mHoras.innerHTML = '<div class="m-field"><label>Horário deste dia</label><div class="m-hor"><span>Entrei</span><input type="time" id="mEnt" value="' + (atual.ini || "") +
+      '"><span>Saí</span><input type="time" id="mSai" value="' + (atual.fim || "") + '"></div><p class="hint" id="mHorInfo"></p></div>';
+    function info2() {
+      var h = { ini: el.mHoras.querySelector("#mEnt").value, fim: el.mHoras.querySelector("#mSai").value, dia: diaDaSaida(pad) };
+      var dur = duracaoMin(h), dif = pad ? dur - duracaoMin(pad) : 0;
+      el.mHoras.querySelector("#mHorInfo").textContent = dur ? "Total: " + fmtDur(dur) + (viraDia(h) ? ", saindo no dia seguinte" : "") +
+        (pad && dif ? " · " + (dif > 0 ? "+" : "−") + fmtDur(Math.abs(dif)) + " do normal" : "") : "";
+    }
+    el.mHoras.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", info2); });
+    info2();
   }
 
   function val(id) { var e = el.mFields.querySelector("#" + id); return e ? e.value.trim() : ""; }
@@ -969,10 +1146,17 @@
       if (tipo !== "permuta") loc.adj[key] = obj;
       try { localStorage.setItem("minha-escala-dica-vista", "1"); } catch (e) {}
     }
+    var ent = el.mHoras.querySelector("#mEnt"), sai = el.mHoras.querySelector("#mSai");
+    loc.horas = loc.horas || {};
+    if (ent && sai && ent.value && sai.value) {
+      var qq = keyParts(key), padH = horarioPadraoDia(loc, qq.y, qq.m, qq.d);
+      if (padH && padH.ini === ent.value && padH.fim === sai.value) delete loc.horas[key];
+      else loc.horas[key] = { ini: ent.value, fim: sai.value, dia: diaDaSaida(padH) };
+    } else if (!ent) delete loc.horas[key];
     save(); closeModal(); renderCalendar();
   }
 
-  el.mTipo.addEventListener("change", function () { renderFields(el.mTipo.value); });
+  el.mTipo.addEventListener("change", function () { renderFields(el.mTipo.value); renderHorasDia(); });
   el.mSave.addEventListener("click", saveDay);
   el.mClose.addEventListener("click", closeModal);
   el.mRemove.addEventListener("click", function () {
@@ -996,7 +1180,7 @@
       row.className = "loc-row" + (state.activeId === l.id ? " active" : "");
       var sw = document.createElement("span"); sw.className = "swatch"; sw.style.background = l.cor;
       var info = document.createElement("div"); info.className = "info";
-      info.innerHTML = '<div class="t"></div><div class="s">Trabalha ' + l.work + ', folga ' + l.off + '</div>';
+      info.innerHTML = '<div class="t"></div><div class="s">' + esc(resumoCurto(l)) + '</div>';
       info.querySelector(".t").textContent = l.nome;
       row.appendChild(sw); row.appendChild(info);
       if (state.activeId === l.id) { var ck = document.createElement("span"); ck.className = "check"; ck.textContent = "✓"; row.appendChild(ck); }
@@ -1020,22 +1204,12 @@
       el.swatches.appendChild(b);
     });
   }
-  function renderPresets() {
-    el.presets.innerHTML = "";
-    var loc = byId(state.editingId); if (!loc) return;
-    PRESETS.forEach(function (p) {
-      var b = document.createElement("button"); b.className = "preset"; b.textContent = p.nome;
-      if (p.work === loc.work && p.off === loc.off) b.classList.add("active");
-      b.addEventListener("click", function () { loc.work = p.work; loc.off = p.off; save(); fillCfg(loc); });
-      el.presets.appendChild(b);
-    });
-  }
   function fillCfg(loc) {
     el.locName.value = loc.nome === "Novo local" ? "" : loc.nome;
     el.startDate.value = loc.start || "";
-    el.workDays.value = loc.work; el.offDays.value = loc.off;
-    el.hintW.textContent = loc.work; el.hintO.textContent = loc.off; el.hintC.textContent = loc.work + loc.off;
-    renderSwatches(loc.cor); renderPresets();
+    renderSwatches(loc.cor);
+    cfgEsc = escalaDe(loc);
+    renderEscala(cfgBox, cfgEsc, cfgOpts);
     el.delLoc.hidden = state.locais.length <= 1;
   }
 
@@ -1103,7 +1277,8 @@
   }
 
   // ---------- navegação ----------
-  var VIEWS = ["viewCal", "viewLoc", "viewCfg", "viewStart", "viewPerfil", "viewEdit", "viewAjuda"];
+  var VIEWS = ["viewCal", "viewLoc", "viewCfg", "viewStart", "viewPerfil", "viewEdit", "viewAjuda", "viewGanhos", "viewHoras", "viewExtrato"];
+  var ABAS = { viewCal: 0, viewGanhos: 1, viewHoras: 2, viewPerfil: 3 };
   var voltarAtual = null;
   function mostrar(id, modo, voltar) {
     VIEWS.forEach(function (v) {
@@ -1115,6 +1290,10 @@
     var alvo = document.getElementById(id);
     if (modo) { void alvo.offsetWidth; alvo.classList.add(modo); }
     voltarAtual = voltar || null;
+    var aba = ABAS[id];
+    el.tabbar.hidden = aba === undefined;
+    document.body.classList.toggle("com-menu", aba !== undefined);
+    el.tabbar.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === aba); });
     window.scrollTo(0, 0);
   }
   function showCal(modo) {
@@ -1151,7 +1330,6 @@
   }
 
   el.switcher.addEventListener("click", function () { showLoc("push"); });
-  document.getElementById("openCfg").addEventListener("click", function () { showPerfil("push"); });
   document.getElementById("closeLoc").addEventListener("click", function () { showCal("pop"); });
   document.getElementById("closeCfg").addEventListener("click", voltarCfg);
   document.getElementById("addLoc").addEventListener("click", function () { novoLocal("loc"); });
@@ -1161,6 +1339,8 @@
       var nm = el.locName.value.trim();
       if (!nm) { el.cfgErro.textContent = "Coloque o nome do local."; el.locName.focus(); return; }
       if (!loc.start) { el.cfgErro.textContent = "Escolha a data de início."; el.startDate.focus(); return; }
+      if (!cfgEsc || !escalaValida(cfgEsc)) { el.cfgErro.textContent = "Complete a escala e o horário do plantão."; return; }
+      aplicarEscala(loc, cfgEsc);
       loc.nome = corrigirNome(nm).slice(0, 40); state.activeId = loc.id; save();
     }
     showCal("pop");
@@ -1177,7 +1357,7 @@
   var toqueX = null, toqueY = 0;
   document.addEventListener("touchstart", function (e) {
     toqueX = null;
-    if (!voltarAtual || !el.crop.hidden || !el.modalBack.hidden || !el.confBack.hidden) return;
+    if (!voltarAtual || !el.crop.hidden || !el.modalBack.hidden || !el.confBack.hidden || !el.gExtraBack.hidden || !el.gConfBack.hidden) return;
     var t = e.touches[0];
     if (t.clientX < 28) { toqueX = t.clientX; toqueY = t.clientY; }
   }, { passive: true });
@@ -1233,7 +1413,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "gitem";
       b.innerHTML = '<span class="dot" style="background:' + l.cor + '"></span><span class="t">' + esc(l.nome) +
-        '<small>Trabalha ' + l.work + ', folga ' + l.off + '</small></span><span class="edit-b">' + ICON_LAPIS + 'editar plantão</span>';
+        '<small>' + esc(resumoCurto(l)) + '</small></span><span class="edit-b">' + ICON_LAPIS + 'editar plantão</span>';
       b.setAttribute("aria-label", "Editar plantão de " + l.nome);
       b.addEventListener("click", function () { showCfg(l.id, "perfil"); });
       el.pfLocais.appendChild(b);
@@ -1254,7 +1434,8 @@
   }
   function showPerfil(modo) {
     renderPerfil();
-    mostrar("viewPerfil", modo || "push", function () { showCal("pop"); });
+    el.pfVoltar.hidden = true;
+    mostrar("viewPerfil", modo === "pop" ? "pop" : null);
   }
   el.pfVoltar.addEventListener("click", function () { showCal("pop"); });
   el.pfEditar.addEventListener("click", showEdit);
@@ -1421,9 +1602,9 @@
       ic: gic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', "color-mix(in srgb, #1450ff 14%, var(--bg))", "#1450ff"),
       intro: "Em um minuto o calendário pinta seus plantões sozinho.",
       passos: [
-        ["Toque em \"editar plantão\" no seu local", "Fica no perfil, em Meus locais.", editarMini],
+        ["Toque em \"editar plantão\" no seu local", "Fica em Ajustes, em Meus locais.", editarMini],
         ["Coloque a data de início", "Pode ser a data do seu último plantão. O app calcula o resto.", '<span class="minput">02/11/2026</span>'],
-        ["Escolha o tipo de escala", "Ou ajuste os dias de trabalho e de folga.", '<span class="mchip">12×36</span><span class="mchip">24×48</span><span class="mchip on">24×72</span>'],
+        ["Responda: sempre no mesmo horário?", "Se sim, escolha o formato e o horário. Se alterna dia e noite, escolha o desenho da sua escala.", '<span class="mchip on">Sim, sempre igual</span><span class="mchip">Alterno dia e noite</span>'],
         ["Toque em Concluído", "Seus plantões aparecem no calendário.", bolas([["2", "w"], ["3", ""], ["4", ""], ["5", ""], ["6", "w"], ["7", ""]])]
       ],
       cta: "Configurar agora", acao: function () { var l = byId(state.activeId) || state.locais[0]; if (l) showCfg(l.id, "perfil"); } },
@@ -1451,7 +1632,7 @@
       ic: gic('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', "color-mix(in srgb, #ea580c 15%, var(--bg))", "#ea580c"),
       intro: "Cada unidade com sua cor e sua escala.",
       passos: [
-        ["Toque em \"+ Novo local\"", "No perfil, em Meus locais.", '<span class="mchip" style="color:var(--accent)">+ Novo local</span>'],
+        ["Toque em \"+ Novo local\"", "Em Ajustes, em Meus locais.", '<span class="mchip" style="color:var(--accent)">+ Novo local</span>'],
         ["Dê nome, cor e escala", "", '<span class="minput">Hospital Regional</span><span class="dot" style="background:#ea580c;width:22px;height:22px"></span>'],
         ["Troque de local no topo do calendário", "Ou escolha Ver todos juntos.", '<span class="minput"><span class="swatch all" style="margin-right:6px"></span>Todos os locais ▾</span>'],
         ["Bolinha vermelha é sinal de dois plantões no mesmo dia", "", bolas([["9", ""], ["10", "c"], ["11", ""], ["12", "w"]])]
@@ -1502,102 +1683,726 @@
     } catch (e) {}
     state.locais = []; state.activeId = "todos"; state.editingId = null;
     perfil = { nome: "", cargos: [], foto: "" };
+    G = { tipo: null, salario: null, adicSal: { on: false, pct: 25 }, locais: {}, extra: { modo: "plantao", valor: null, adic: { on: false, pct: 25 } }, manuais: {}, salvos: {} };
     el.confBack.hidden = true;
     applyTheme("auto");
     showStart();
     toast("Tudo apagado");
   });
 
-  // ---------- PRIMEIRO ACESSO ----------
-  var FORMATOS = PRESETS.concat([{ nome: "Personalizado", custom: true }]);
-  var st = { formato: null, work: 1, off: 1 };
+  // ---------- ESCALA: turnos, horários e horas ----------
+  var PADROES = [
+    { nome: "Dia, noite e 2 folgas", seq: "DNFF" },
+    { nome: "Dia, noite e 3 folgas", seq: "DNFFF" },
+    { nome: "2 dias, 2 noites e 4 folgas", seq: "DDNNFFFF" },
+    { nome: "Dia, folga, noite e 2 folgas", seq: "DFNFF" }
+  ];
+  function minDe(h) { var p = String(h || "").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+  function duracaoMin(h) {
+    if (!h || !h.ini || !h.fim) return 0;
+    if (typeof h.dia === "number") { var x = h.dia * 1440 + minDe(h.fim) - minDe(h.ini); return x > 0 ? x : x + 1440; }
+    var d = (minDe(h.fim) - minDe(h.ini) + 1440) % 1440; return d || 1440;
+  }
+  function viraDia(h) { return !!(h && h.ini && h.fim && (h.dia >= 1 || minDe(h.fim) <= minDe(h.ini))); }
+  // em que dia termina o plantão normal (0 = mesmo dia, 1 = dia seguinte); o horário ajustado segue o mesmo dia
+  function diaDaSaida(pad) { return pad && viraDia(pad) ? 1 : 0; }
+  function fmtDur(min) { min = Math.round(min); var h = Math.floor(min / 60), r = min % 60; return h + "h" + (r ? (r < 10 ? "0" : "") + r : ""); }
+  function fmtHora(t) { if (!t) return ""; var p = t.split(":"); return p[0] + "h" + (p[1] && p[1] !== "00" ? p[1] : ""); }
+  function noturnoRelogioMin(h) {
+    var dur = duracaoMin(h); if (!dur) return 0;
+    var s = minDe(h.ini), e = s + dur, tot = 0;
+    [[-120, 300], [1320, 1740], [2760, 3180]].forEach(function (w) { tot += Math.max(0, Math.min(e, w[1]) - Math.max(s, w[0])); });
+    return tot;
+  }
+  // a lei conta a hora noturna como 52min30s: 7 horas no relógio viram 8
+  function noturnoLegalMin(h) { return noturnoRelogioMin(h) * 60 / 52.5; }
+  function corNoite(c) { return "color-mix(in srgb, " + c + " 55%, #000)"; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
-  function showStart() {
-    el.stNome.value = ""; el.stData.value = "";
-    st.formato = null; st.work = 1; st.off = 1;
-    el.stErro.textContent = "";
-    renderStart();
-    mostrar("viewStart");
-  }
-  function renderStart() {
-    el.stFormatos.innerHTML = "";
-    FORMATOS.forEach(function (f) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "preset" + (st.formato === f.nome ? " active" : ""); b.textContent = f.nome;
-      b.addEventListener("click", function () {
-        st.formato = f.nome;
-        if (!f.custom) { st.work = f.work; st.off = f.off; }
-        renderStart();
-      });
-      el.stFormatos.appendChild(b);
-    });
-    el.stCustom.hidden = st.formato !== "Personalizado";
-    el.stWork.textContent = st.work; el.stOff.textContent = st.off;
-    renderResumo();
-  }
-  function renderResumo() {
-    var nome = el.stNome.value.trim(), data = el.stData.value;
-    el.stConfirmar.disabled = !(nome && data && st.formato);
-    if (!st.formato) { el.stResumo.hidden = true; return; }
-    var h = '<b>Você trabalha ' + plural(st.work, "dia", "dias") + ' e folga ' + plural(st.off, "dia", "dias") + '.</b>';
-    if (data) {
-      var tmp = { start: data, work: st.work, off: st.off };
-      var t = keyParts(todayStr()), base = Date.UTC(t.y, t.m, t.d), prox = null, faixa = "";
-      for (var i = 0; i < 60; i++) {
-        var dt = new Date(base + i * DAY), y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
-        var w = isWork(tmp, y, m, d);
-        if (w && prox === null) prox = i === 0 ? "hoje" : i === 1 ? "amanhã" : d + " de " + MESES[m];
-        if (i < 14) faixa += '<i class="' + (w ? "w" : "") + (i === 0 ? " h" : "") + '">' + d + '</i>';
-      }
-      if (prox) h += '<span class="s">Próximo plantão: ' + prox + (nome ? ", na " + esc(corrigirNome(nome)) : "") + '.</span>';
-      h += '<div class="st-strip">' + faixa + '</div>';
-    } else {
-      h += '<span class="s">Coloque a data de início para ver seus próximos plantões.</span>';
+
+  // turno pela escala: "P" (plantão de horário fixo), "D" (dia), "N" (noite) ou null (folga)
+  function turnoDia(loc, y, m, d) {
+    if (!loc || !loc.start) return null;
+    var diff = Math.round((Date.UTC(y, m, d) - dateFromStr(loc.start)) / DAY);
+    if (loc.modo === "alterna" && loc.seq && loc.seq.length) {
+      var t = loc.seq[((diff % loc.seq.length) + loc.seq.length) % loc.seq.length];
+      return t === "F" ? null : t;
     }
-    el.stResumo.innerHTML = h;
-    el.stResumo.hidden = false;
+    var cycle = loc.work + loc.off; if (cycle <= 0) return null;
+    var pos = ((diff % cycle) + cycle) % cycle;
+    return pos < loc.work ? "P" : null;
   }
-  el.stNome.addEventListener("input", renderResumo);
-  el.stData.addEventListener("change", renderResumo);
-  el.stData.addEventListener("input", renderResumo);
-  document.querySelectorAll(".st-num button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var k = b.getAttribute("data-st"), d = +b.getAttribute("data-d");
-      if (k === "work") st.work = Math.max(1, Math.min(60, st.work + d)); else st.off = Math.max(0, Math.min(60, st.off + d));
-      el.stWork.textContent = st.work; el.stOff.textContent = st.off;
-      renderResumo();
+  function horarioDe(loc, turno) {
+    var h = (loc && loc.hor) || {};
+    if (turno === "N") return h.N || null;
+    if (turno === "D") return h.D || null;
+    return h.P || h.D || null;
+  }
+  function horarioPadraoDia(loc, y, m, d) { var tn = turnoDia(loc, y, m, d); return horarioDe(loc, tn || "P"); }
+  function horarioNoDia(loc, y, m, d) {
+    var info = dayInfo(loc, y, m, d); if (!info.work) return null;
+    var k = keyOf(y, m, d);
+    if (loc.horas && loc.horas[k]) return loc.horas[k];
+    return horarioPadraoDia(loc, y, m, d);
+  }
+  function faixaHor(h) { return h ? " · " + fmtHora(h.ini) + " às " + fmtHora(h.fim) : ""; }
+  function resumoCurto(l) {
+    if (l.modo === "alterna" && l.seq && l.seq.length) {
+      var c = { D: 0, N: 0, F: 0 }; l.seq.forEach(function (x) { c[x]++; });
+      return "Dia e noite · " + [c.D ? c.D + " ☀" : "", c.N ? c.N + " ☾" : "", c.F ? plural(c.F, "folga", "folgas") : ""].filter(Boolean).join(", ");
+    }
+    var dur = l.hor && l.hor.P ? duracaoMin(l.hor.P) : 0;
+    return (dur ? "Plantão de " + fmtDur(dur) + " · " : "") + "trabalha " + l.work + ", folga " + l.off;
+  }
+
+  // ---------- EDITOR DE ESCALA (cadastro inicial e configurar local) ----------
+  function horaPadrao(preset) { return preset && /^24/.test(preset) ? { ini: "07:00", fim: "07:00" } : { ini: "07:00", fim: "19:00" }; }
+  function escalaDe(loc) {
+    var e = { modo: null, preset: null, work: 1, off: 1, seq: [], custom: false, hor: {}, horTocado: false };
+    if (!loc) return e;
+    e.work = loc.work || 1; e.off = typeof loc.off === "number" ? loc.off : 1;
+    e.hor = JSON.parse(JSON.stringify(loc.hor || {}));
+    e.horTocado = !!(loc.hor && loc.hor.P);
+    if (loc.modo === "alterna" && loc.seq && loc.seq.length) {
+      e.modo = "alterna"; e.seq = loc.seq.slice();
+      e.custom = !PADROES.some(function (p) { return p.seq === e.seq.join(""); });
+    } else if (loc.start) {
+      e.modo = "fixo";
+      var p = PRESETS.filter(function (x) { return x.work === e.work && x.off === e.off; })[0];
+      e.preset = p ? p.nome : "Outro";
+      if (!e.hor.P) e.hor.P = horaPadrao(e.preset);
+    }
+    return e;
+  }
+  function escalaValida(e) {
+    if (e.modo === "fixo") return !!(e.preset && e.hor.P && e.hor.P.ini && e.hor.P.fim);
+    if (e.modo === "alterna") {
+      var s = e.seq.join("");
+      if (s.length < 2 || !/[DN]/.test(s)) return false;
+      if (/D/.test(s) && !(e.hor.D && e.hor.D.ini && e.hor.D.fim)) return false;
+      if (/N/.test(s) && !(e.hor.N && e.hor.N.ini && e.hor.N.fim)) return false;
+      return true;
+    }
+    return false;
+  }
+  function aplicarEscala(loc, e) {
+    if (!e.modo) return;
+    loc.modo = e.modo; loc.work = e.work; loc.off = e.off;
+    loc.seq = e.modo === "alterna" ? e.seq.slice() : [];
+    loc.hor = JSON.parse(JSON.stringify(e.hor));
+  }
+  function chipTurno(t, e) {
+    if (t === "D") return '<i class="d">☀</i>';
+    if (t === "N") return '<i class="n">☾</i>';
+    if (t === "P") { var dur = e && e.hor && e.hor.P ? duracaoMin(e.hor.P) : 0; return '<i class="p">' + (dur ? fmtDur(dur) : "✓") + '</i>'; }
+    return '<i class="f">folga</i>';
+  }
+  function faixaTurnos(lista, e) { return '<div class="es-strip">' + lista.map(function (t) { return chipTurno(t, e); }).join("") + '</div>'; }
+  function resumoEscala(e, start, nome) {
+    var txt = "";
+    if (e.modo === "fixo") {
+      var dur = duracaoMin(e.hor.P);
+      txt = e.work === 1 ? "Plantão de " + fmtDur(dur) + ", folga de " + plural(e.off, "dia", "dias") + "."
+        : "Trabalha " + plural(e.work, "dia", "dias") + " (" + fmtDur(dur) + " por dia) e folga " + plural(e.off, "dia", "dias") + ".";
+    } else {
+      var c = { D: 0, N: 0, F: 0 }; e.seq.forEach(function (x) { c[x]++; });
+      var partes = [];
+      if (c.D) partes.push(plural(c.D, "plantão", "plantões") + " de dia (" + fmtDur(duracaoMin(e.hor.D)) + ")");
+      if (c.N) partes.push(plural(c.N, "plantão", "plantões") + " de noite (" + fmtDur(duracaoMin(e.hor.N)) + ")");
+      if (c.F) partes.push(plural(c.F, "folga", "folgas"));
+      txt = cap(partes.join(", ").replace(/, ([^,]*)$/, " e $1")) + ", repetindo.";
+    }
+    var lista = [], prox = null;
+    if (start) {
+      var tmp = { start: start }; aplicarEscala(tmp, e);
+      var t = keyParts(todayStr()), base = Date.UTC(t.y, t.m, t.d);
+      for (var i = 0; i < 60; i++) {
+        var dt = new Date(base + i * DAY), tn = turnoDia(tmp, dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate());
+        if (i < 8) lista.push(tn || "F");
+        if (tn && prox === null) prox = i === 0 ? "hoje" : i === 1 ? "amanhã" : dt.getUTCDate() + " de " + MESES[dt.getUTCMonth()];
+      }
+    } else if (e.modo === "fixo") {
+      while (lista.length < 8) { for (var a = 0; a < e.work && lista.length < 8; a++) lista.push("P"); for (var b = 0; b < e.off && lista.length < 8; b++) lista.push("F"); }
+    } else {
+      while (lista.length < 8) lista.push(e.seq[lista.length % e.seq.length]);
+    }
+    return '<div class="es-res"><b>' + txt + '</b>' +
+      (prox ? '<span>Próximo plantão: ' + prox + (nome ? ", na " + esc(corrigirNome(nome)) : "") + '.</span>' : '<span>' + (start ? "Próximos dias:" : "Como fica:") + '</span>') +
+      faixaTurnos(lista, e) + '</div>';
+  }
+  function horBox(e, k) {
+    var h = e.hor[k] || { ini: "", fim: "" };
+    var dur = duracaoMin(h);
+    return '<div class="es-hor">' +
+      '<label><span>Entro às</span><input type="time" data-h="' + k + '.ini" value="' + (h.ini || "") + '"></label>' +
+      '<label><span>Saio às</span><input type="time" data-h="' + k + '.fim" value="' + (h.fim || "") + '">' + (viraDia(h) ? '<em>do dia seguinte</em>' : '') + '</label>' +
+      (dur ? '<div class="es-dur">Duração: <b>' + fmtDur(dur) + '</b></div>' : '') + '</div>';
+  }
+  function renderEscala(box, e, opts) {
+    function op(modo, ic, titulo, ex) {
+      return '<button type="button" class="es-op' + (e.modo === modo ? " on" : "") + '" data-modo="' + modo + '"><span class="es-ic">' + ic + '</span><span><b>' + titulo + '</b><small>' + ex + '</small></span></button>';
+    }
+    var h = '<div class="es-q">Seus plantões são sempre no mesmo horário?</div>' +
+      op("fixo", "🕖", "Sim, sempre igual", "Ex.: 24 horas, das 7h às 7h") +
+      op("alterna", "☀☾", "Não, alterno dia e noite", "Ex.: um plantão de dia, outro de noite");
+    if (e.modo === "fixo") {
+      h += '<div class="es-lbl">Formato</div><div class="presets">' + PRESETS.concat([{ nome: "Outro" }]).map(function (p) {
+        return '<button type="button" class="preset' + (e.preset === p.nome ? " active" : "") + '" data-preset="' + p.nome + '">' + p.nome + '</button>';
+      }).join("") + '</div>';
+      if (e.preset === "Outro") {
+        h += '<div class="st-custom"><div><span class="st-lbl">Dias de trabalho</span><div class="st-num"><button type="button" data-num="work" data-d="-1" aria-label="menos">−</button><span>' + e.work + '</span><button type="button" data-num="work" data-d="1" aria-label="mais">+</button></div></div>' +
+          '<div><span class="st-lbl">Dias de folga</span><div class="st-num"><button type="button" data-num="off" data-d="-1" aria-label="menos">−</button><span>' + e.off + '</span><button type="button" data-num="off" data-d="1" aria-label="mais">+</button></div></div></div>';
+      }
+      h += '<div class="es-lbl">Horário do plantão</div>' + horBox(e, "P");
+    } else if (e.modo === "alterna") {
+      h += '<div class="es-lbl">Qual desenho parece com a sua escala?</div>';
+      PADROES.forEach(function (p, i) {
+        h += '<button type="button" class="es-pad' + (!e.custom && e.seq.join("") === p.seq ? " on" : "") + '" data-pad="' + i + '"><b>' + p.nome + '</b>' + faixaTurnos(p.seq.split("")) + '</button>';
+      });
+      if (e.custom) {
+        h += '<div class="es-lbl">Monte a sua sequência</div><div class="es-seq">' + e.seq.map(function (t, i) {
+          return '<button type="button" class="es-tk ' + t + '" data-seqi="' + i + '">' + (t === "D" ? "☀<small>dia</small>" : t === "N" ? "☾<small>noite</small>" : "—<small>folga</small>") + '</button>';
+        }).join("") + '<button type="button" class="es-tk mais" data-seqadd="1" aria-label="Mais um dia">+</button><button type="button" class="es-tk mais" data-seqdel="1" aria-label="Menos um dia">−</button></div>' +
+          '<p class="hint">Toque num dia para trocar entre dia, noite e folga.</p>';
+      } else {
+        h += '<button type="button" class="es-link" data-custom="1">Não achei a minha · montar do meu jeito</button>';
+      }
+      h += '<div class="es-lbl">☀ Plantão de dia</div>' + horBox(e, "D") + '<div class="es-lbl">☾ Plantão de noite</div>' + horBox(e, "N");
+    }
+    if (escalaValida(e)) h += resumoEscala(e, opts.getStart ? opts.getStart() : "", opts.getNome ? opts.getNome() : "");
+    box.innerHTML = h;
+  }
+  function ligarEscala(box, getE, opts) {
+    box.addEventListener("click", function (ev) {
+      var t = ev.target.closest("[data-modo],[data-preset],[data-pad],[data-seqi],[data-seqadd],[data-seqdel],[data-custom],[data-num]");
+      if (!t || !box.contains(t)) return;
+      var e = getE(); if (!e) return;
+      var ds = t.dataset;
+      if (ds.modo) {
+        e.modo = ds.modo;
+        if (e.modo === "alterna") { if (!e.hor.D) e.hor.D = { ini: "07:00", fim: "19:00" }; if (!e.hor.N) e.hor.N = { ini: "19:00", fim: "07:00" }; }
+      } else if (ds.preset) {
+        e.preset = ds.preset;
+        var p = PRESETS.filter(function (x) { return x.nome === e.preset; })[0];
+        if (p) { e.work = p.work; e.off = p.off; }
+        if (!e.horTocado) e.hor.P = horaPadrao(e.preset);
+      } else if (ds.pad !== undefined) {
+        e.custom = false; e.seq = PADROES[+ds.pad].seq.split("");
+      } else if (ds.custom) {
+        e.custom = true; if (!e.seq.length) e.seq = ["D", "N", "F", "F"];
+      } else if (ds.seqi !== undefined) {
+        var i = +ds.seqi; e.seq[i] = { D: "N", N: "F", F: "D" }[e.seq[i]];
+      } else if (ds.seqadd) {
+        if (e.seq.length < 14) e.seq.push("F");
+      } else if (ds.seqdel) {
+        if (e.seq.length > 2) e.seq.pop();
+      } else if (ds.num) {
+        var d = +ds.d;
+        if (ds.num === "work") e.work = Math.max(1, Math.min(60, e.work + d)); else e.off = Math.max(0, Math.min(60, e.off + d));
+      }
+      renderEscala(box, e, opts);
+      if (opts.onChange) opts.onChange(e);
     });
-  });
+    box.addEventListener("change", function (ev) {
+      var inp = ev.target; if (!inp.dataset || !inp.dataset.h) return;
+      var e = getE(); if (!e) return;
+      var p = inp.dataset.h.split(".");
+      e.hor[p[0]] = e.hor[p[0]] || {}; e.hor[p[0]][p[1]] = inp.value;
+      if (p[0] === "P") e.horTocado = true;
+      renderEscala(box, e, opts);
+      if (opts.onChange) opts.onChange(e);
+    });
+  }
+
+  // ---------- PRIMEIRO ACESSO ----------
+  var stEsc = escalaDe(null);
+  var stBox = document.getElementById("stEscala");
+  function atualizarStart() { el.stConfirmar.disabled = !(el.stNome.value.trim() && el.stData.value && escalaValida(stEsc)); }
+  var stOpts = { getStart: function () { return el.stData.value; }, getNome: function () { return el.stNome.value; }, onChange: atualizarStart };
+  ligarEscala(stBox, function () { return stEsc; }, stOpts);
+  function showStart() {
+    el.stNome.value = ""; el.stData.value = ""; stEsc = escalaDe(null); el.stErro.textContent = "";
+    renderEscala(stBox, stEsc, stOpts); atualizarStart(); mostrar("viewStart");
+  }
+  el.stNome.addEventListener("input", atualizarStart);
+  el.stNome.addEventListener("change", function () { renderEscala(stBox, stEsc, stOpts); });
+  function stDataMudou() { renderEscala(stBox, stEsc, stOpts); atualizarStart(); }
+  el.stData.addEventListener("change", stDataMudou);
+  el.stData.addEventListener("input", stDataMudou);
   el.stConfirmar.addEventListener("click", function () {
     var nome = el.stNome.value.trim(), data = el.stData.value;
     if (!nome) { el.stErro.textContent = "Coloque o nome da unidade."; return; }
     if (!data) { el.stErro.textContent = "Escolha a data de início."; return; }
-    if (!st.formato) { el.stErro.textContent = "Escolha o formato da escala."; return; }
-    var loc = { id: uid(), nome: corrigirNome(nome).slice(0, 40), cor: COLORS[0], start: data, work: st.work, off: st.off, adj: {} };
+    if (!escalaValida(stEsc)) { el.stErro.textContent = "Complete a escala e o horário do plantão."; return; }
+    var loc = { id: uid(), nome: corrigirNome(nome).slice(0, 40), cor: COLORS[0], start: data, work: 1, off: 1, adj: {}, horas: {} };
+    aplicarEscala(loc, stEsc);
     state.locais = [loc]; state.activeId = loc.id; save();
     var t = keyParts(todayStr()); state.viewY = t.y; state.viewM = t.m;
     showCal("push");
     toast("Plantão cadastrado");
   });
 
-  el.locName.addEventListener("input", function () { var loc = byId(state.editingId); if (loc) { loc.nome = el.locName.value.trim() || "Novo local"; save(); } });
-  el.startDate.addEventListener("change", function () { var loc = byId(state.editingId); if (loc && el.startDate.value) { loc.start = el.startDate.value; save(); } });
-  el.workDays.addEventListener("input", function () {
-    var loc = byId(state.editingId); var v = parseInt(el.workDays.value, 10);
-    if (loc && !isNaN(v) && v >= 1) { loc.work = Math.min(v, 60); save(); el.hintW.textContent = loc.work; el.hintC.textContent = loc.work + loc.off; renderPresets(); }
+  // ---------- CONFIGURAR LOCAL: escala ----------
+  var cfgEsc = null;
+  var cfgBox = document.getElementById("cfgEscala");
+  var cfgOpts = { getStart: function () { return el.startDate.value; }, onChange: function (e) { var loc = byId(state.editingId); if (loc && e.modo) { aplicarEscala(loc, e); save(); } } };
+  ligarEscala(cfgBox, function () { return cfgEsc; }, cfgOpts);
+  el.startDate.addEventListener("change", function () {
+    var loc = byId(state.editingId);
+    if (loc && el.startDate.value) { loc.start = el.startDate.value; save(); if (cfgEsc) renderEscala(cfgBox, cfgEsc, cfgOpts); }
   });
-  el.offDays.addEventListener("input", function () {
-    var loc = byId(state.editingId); var v = parseInt(el.offDays.value, 10);
-    if (loc && !isNaN(v) && v >= 0) { loc.off = Math.min(v, 60); save(); el.hintO.textContent = loc.off; el.hintC.textContent = loc.work + loc.off; renderPresets(); }
-  });
-  document.querySelectorAll(".num-wrap button").forEach(function (b) {
+
+  // ---------- ABA HORAS ----------
+  var hY = 0, hM = 0;
+  function showHoras() { hY = state.viewY; hM = state.viewM; renderHoras(); mostrar("viewHoras"); }
+  function contarMes(y, m) {
+    var total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), tStr = todayStr();
+    var r = { min: 0, minAte: 0, n: 0, nAte: 0, not: 0, notAte: 0, semHorario: {}, porLocal: [], difs: [] };
+    state.locais.forEach(function (l) {
+      var pl = { l: l, min: 0, minAte: 0, n: 0, not: 0 };
+      for (var d = 1; d <= total; d++) {
+        var info = dayInfo(l, y, m, d); if (!info.work) continue;
+        var k = keyOf(y, m, d), h = horarioNoDia(l, y, m, d), passou = k < tStr;
+        pl.n++; r.n++; if (passou) r.nAte++;
+        if (!h || !duracaoMin(h)) { r.semHorario[l.id] = l.nome; continue; }
+        var dur = duracaoMin(h), nt = noturnoLegalMin(h);
+        pl.min += dur; pl.not += nt; r.min += dur; r.not += nt;
+        if (passou) { pl.minAte += dur; r.minAte += dur; r.notAte += nt; }
+        if (l.horas && l.horas[k]) {
+          var pad = horarioPadraoDia(l, y, m, d);
+          r.difs.push({ d: d, l: l, h: h, dif: dur - (pad ? duracaoMin(pad) : 0) });
+        }
+      }
+      r.porLocal.push(pl);
+    });
+    return r;
+  }
+  function renderHoras() {
+    el.hMes.textContent = cap(MESES[hM]) + " de " + hY;
+    var r = contarMes(hY, hM);
+    var dias = new Date(Date.UTC(hY, hM + 1, 0)).getUTCDate();
+    var ano = { n: 0, min: 0 };
+    for (var mm = 0; mm < 12; mm++) { var a = contarMes(hY, mm); ano.n += a.n; ano.min += a.min; }
+    var pct = r.min ? Math.min(100, Math.round(r.minAte / r.min * 100)) : 0;
+    var h = '<div class="h-box"><div class="h-sub">Neste mês você trabalha</div><div class="h-big">' + fmtDur(r.min).replace(/h$/, " horas") + '</div>' +
+      '<div class="h-sub">' + plural(r.n, "plantão", "plantões") + (r.min ? " · cerca de " + Math.round(r.min / 60 / (dias / 7)) + "h por semana" : "") + '</div>' +
+      '<div class="h-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="h-sub">Até hoje: <b>' + fmtDur(r.minAte) + '</b> (' + plural(r.nAte, "plantão", "plantões") + ')' + (r.min > r.minAte ? " · faltam " + fmtDur(r.min - r.minAte) : "") + '</div></div>';
+    if (r.not > 0) {
+      h += '<div class="h-box h-noite"><div class="h-sub">☾ Horas noturnas (22h às 5h)</div><div class="h-big">' + fmtDur(r.not).replace(/h$/, " horas") + '</div>' +
+        '<div class="h-sub">Até hoje: ' + fmtDur(r.notAte) + '</div><div class="h-nota">Das 22h às 5h são 7 horas no relógio, que a lei conta como 8.</div></div>';
+    }
+    var sem = Object.keys(r.semHorario);
+    if (sem.length) {
+      h += '<div class="h-aviso">Para contar as horas de <b>' + sem.map(function (id) { return esc(r.semHorario[id]); }).join(", ") +
+        '</b>, coloque o horário do plantão em Ajustes → editar plantão.</div>';
+    }
+    if (r.porLocal.length > 1) {
+      r.porLocal.forEach(function (pl) {
+        h += '<div class="h-card"><div class="h-tit"><span class="dot" style="background:' + pl.l.cor + '"></span>' + esc(pl.l.nome) + '</div>' +
+          '<div class="h-k"><span>Plantões</span><b>' + pl.n + '</b></div><div class="h-k"><span>Horas no mês</span><b>' + fmtDur(pl.min) + '</b></div>' +
+          '<div class="h-k"><span>Feitas até hoje</span><b>' + fmtDur(pl.minAte) + '</b></div>' +
+          (pl.not ? '<div class="h-k"><span>Horas noturnas</span><b>' + fmtDur(pl.not) + '</b></div>' : '') + '</div>';
+      });
+    }
+    h += '<div class="h-card"><div class="h-k"><span>Plantões em ' + hY + '</span><b>' + ano.n + '</b></div><div class="h-k"><span>Horas em ' + hY + '</span><b>' + fmtDur(ano.min).replace(/(\d)(?=(\d{3})+h)/g, "$1.") + '</b></div></div>';
+    if (r.difs.length) {
+      h += '<div class="sec">Dias com horário diferente</div><div class="group">' + r.difs.map(function (x) {
+        return '<div class="gitem nohover"><span class="t">' + x.d + '/' + (hM + 1 < 10 ? "0" : "") + (hM + 1) + ' · ' + esc(x.l.nome) + '<small>Das ' + fmtHora(x.h.ini) + ' às ' + fmtHora(x.h.fim) + '</small></span><b>' +
+          (x.dif === 0 ? "igual" : (x.dif > 0 ? "+" : "−") + fmtDur(Math.abs(x.dif))) + '</b></div>';
+      }).join("") + '</div>';
+    }
+    el.hConteudo.innerHTML = h;
+  }
+  document.getElementById("hPrev").addEventListener("click", function () { hM--; if (hM < 0) { hM = 11; hY--; } renderHoras(); });
+  document.getElementById("hNext").addEventListener("click", function () { hM++; if (hM > 11) { hM = 0; hY++; } renderHoras(); });
+
+  // ---------- MENU EMBAIXO ----------
+  el.tabbar.querySelectorAll("button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var loc = byId(state.editingId); if (!loc) return;
-      var t = b.getAttribute("data-t"), d = +b.getAttribute("data-d");
-      if (t === "work") loc.work = Math.max(1, Math.min(60, loc.work + d)); else loc.off = Math.max(0, Math.min(60, loc.off + d));
-      save(); fillCfg(loc);
+      var t = b.getAttribute("data-tab");
+      if (t === "cal") showCal(); else if (t === "ganhos") showGanhos(); else if (t === "horas") showHoras(); else showPerfil();
     });
   });
+  // ---------- ABA GANHOS ----------
+  var G = { tipo: null, salario: null, adicSal: { on: false, pct: 25 }, locais: {}, extra: { modo: "plantao", valor: null, adic: { on: false, pct: 25 } }, manuais: {}, salvos: {} };
+  function carregarGanhos() {
+    try {
+      var o = JSON.parse(localStorage.getItem("minha-escala-ganhos") || "{}");
+      Object.keys(G).forEach(function (k) { if (o[k] !== undefined && o[k] !== null) G[k] = o[k]; });
+      if (o.tipo === null) G.tipo = null;
+    } catch (e) {}
+  }
+  function salvarGanhos() { try { localStorage.setItem("minha-escala-ganhos", JSON.stringify(G)); } catch (e) {} }
+  function cfgLocal(id) {
+    if (!G.locais[id]) G.locais[id] = { modo: "plantao", valor: null, valorExtra: null, adic: { on: false, pct: 25 } };
+    return G.locais[id];
+  }
+  function reais(v) { return (v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  function reaisCurto(v) { var r = Math.round(v || 0); return "R$ " + r.toLocaleString("pt-BR"); }
+  function lerValor(s) {
+    s = String(s || "").replace(/[^\d,.-]/g, "");
+    if (!s) return null;
+    if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/\.\d{3}$/.test(s)) s = s.replace(/\./g, "");
+    var n = parseFloat(s); return isNaN(n) || n < 0 ? null : n;
+  }
+  function mostraValor(n) { return n === null || n === undefined ? "" : n.toLocaleString("pt-BR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function ymDe(y, m) { return y + "-" + pad(m + 1); }
+
+  // dias do mês de cada local, separados em escala, extras e passados
+  function diasDoMes(y, m) {
+    var total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), tStr = todayStr(), ym = ymDe(y, m);
+    return state.locais.map(function (l) {
+      var o = { l: l, normal: [], extras: [], passados: [], manual: null };
+      for (var d = 1; d <= total; d++) {
+        var k = keyOf(y, m, d), a = l.adj && l.adj[k], info = dayInfo(l, y, m, d);
+        if (!info.work) {
+          if (a && a.tipo === "pago") { var hp = horarioPadraoDia(l, y, m, d); o.passados.push({ k: k, passou: k < tStr, min: duracaoMin(hp), not: hp ? noturnoLegalMin(hp) : 0 }); }
+          continue;
+        }
+        var h = horarioNoDia(l, y, m, d);
+        var dia = { k: k, passou: k < tStr, min: duracaoMin(h), not: h ? noturnoLegalMin(h) : 0 };
+        if (a && a.tipo === "extra") o.extras.push(dia); else o.normal.push(dia);
+      }
+      var man = (G.manuais[ym] || {})[l.id];
+      if (man && man.q) o.manual = { q: man.q, min: (man.h || 0) * 60 };
+      return o;
+    });
+  }
+  function soma(lista, f) { return lista.reduce(function (s, x) { return s + f(x); }, 0); }
+  function valorDia(cfg, dia, extra) {
+    var rate = extra && cfg.valorExtra ? cfg.valorExtra : cfg.valor;
+    if (!rate) return 0;
+    return cfg.modo === "hora" ? rate * dia.min / 60 : rate;
+  }
+  function adicDia(cfg, dia, extra) {
+    if (!cfg.adic || !cfg.adic.on || !dia.not) return 0;
+    var v = valorDia(cfg, dia, extra), horas = dia.min / 60;
+    var porHora = cfg.modo === "hora" ? (extra && cfg.valorExtra ? cfg.valorExtra : cfg.valor) : (horas ? v / horas : 0);
+    return dia.not / 60 * porHora * (cfg.adic.pct || 0) / 100;
+  }
+
+  function calcular(y, m) {
+    var dl = diasDoMes(y, m), r = { linhas: [], total: 0, ate: 0, aprox: false, plantoes: 0, min: 0, not: 0, avisos: [] };
+    function linha(txt, v, extra) { r.linhas.push({ t: txt, v: v, cls: extra || "" }); r.total += v; }
+    var todosDias = [];
+    dl.forEach(function (o) { todosDias = todosDias.concat(o.normal, o.extras); r.plantoes += o.normal.length + o.extras.length + (o.manual ? o.manual.q : 0); });
+    r.min = soma(todosDias, function (d) { return d.min; }) + soma(dl, function (o) { return o.manual ? o.manual.q * o.manual.min : 0; });
+    r.not = soma(todosDias, function (d) { return d.not; });
+
+    if (G.tipo === "salario" || G.tipo === "ambos") {
+      var esc = []; dl.forEach(function (o) { esc = esc.concat(o.normal); });
+      var minEsc = soma(esc, function (d) { return d.min; }), notEsc = soma(esc, function (d) { return d.not; });
+      var sal = G.salario || 0;
+      r.sal = { valor: sal, horas: minEsc / 60, not: notEsc / 60, n: esc.length };
+      r.sal.porHora = minEsc ? sal / (minEsc / 60) : 0;
+      r.sal.porPlantao = esc.length ? sal / esc.length : 0;
+      r.sal.adic = G.adicSal.on ? r.sal.not * r.sal.porHora * (G.adicSal.pct || 0) / 100 : 0;
+      r.sal.adicHora = G.adicSal.on ? r.sal.porHora * (G.adicSal.pct || 0) / 100 : 0;
+      linha("Salário", sal);
+      if (G.adicSal.on) { linha("Adicional noturno no salário (aprox.)", r.sal.adic, "aprox"); r.aprox = true; }
+      r.ate = r.total;
+    }
+    if (G.tipo === "plantao") {
+      dl.forEach(function (o) {
+        var cfg = cfgLocal(o.l.id), nome = o.l.nome;
+        var escala = o.normal.concat(o.passados);
+        if (!cfg.valor) { if (escala.length || o.extras.length) r.avisos.push(nome); return; }
+        var rotulo = cfg.modo === "hora" ? " × " + reais(cfg.valor) + "/h" : " × " + reais(cfg.valor);
+        if (escala.length) linha(nome + " · " + plural(escala.length, "plantão", "plantões") + rotulo, soma(escala, function (d) { return valorDia(cfg, d, false); }));
+        if (o.passados.length) linha(nome + " · " + plural(o.passados.length, "passado", "passados") + " para colega", -soma(o.passados, function (d) { return valorDia(cfg, d, false); }), "neg");
+        var exDias = o.extras.slice();
+        if (o.manual) for (var i = 0; i < o.manual.q; i++) exDias.push({ min: o.manual.min, not: 0, passou: true });
+        if (exDias.length) linha(nome + " · " + plural(exDias.length, "extra", "extras") + " × " + reais(cfg.valorExtra || cfg.valor) + (cfg.modo === "hora" ? "/h" : ""), soma(exDias, function (d) { return valorDia(cfg, d, true); }));
+        var ad = soma(o.normal, function (d) { return adicDia(cfg, d, false); }) + soma(o.extras, function (d) { return adicDia(cfg, d, true); });
+        if (cfg.adic && cfg.adic.on && ad) { linha("Adicional noturno · " + nome + " (aprox.)", ad, "aprox"); r.aprox = true; }
+        r.ate += soma(o.normal, function (d) { return d.passou ? valorDia(cfg, d, false) + adicDia(cfg, d, false) : 0; }) +
+          soma(o.extras, function (d) { return d.passou ? valorDia(cfg, d, true) + adicDia(cfg, d, true) : 0; }) -
+          soma(o.passados, function (d) { return d.passou ? valorDia(cfg, d, false) : 0; }) +
+          (o.manual ? o.manual.q * valorDia(cfg, { min: o.manual.min }, true) : 0);
+      });
+    }
+    if (G.tipo === "ambos") {
+      var ex = G.extra, exDias2 = [];
+      dl.forEach(function (o) { exDias2 = exDias2.concat(o.extras); if (o.manual) for (var j = 0; j < o.manual.q; j++) exDias2.push({ min: o.manual.min, not: 0, passou: true }); });
+      if (exDias2.length) {
+        if (!ex.valor) r.avisos.push("plantões extras");
+        else {
+          linha(plural(exDias2.length, "plantão extra", "plantões extras") + " × " + reais(ex.valor) + (ex.modo === "hora" ? "/h" : ""), soma(exDias2, function (d) { return valorDia(ex, d, false); }));
+          var ad2 = soma(exDias2, function (d) { return adicDia(ex, d, false); });
+          if (ex.adic && ex.adic.on && ad2) { linha("Adicional noturno nos extras (aprox.)", ad2, "aprox"); r.aprox = true; }
+          r.ate += soma(exDias2, function (d) { return d.passou ? valorDia(ex, d, false) + adicDia(ex, d, false) : 0; });
+        }
+      }
+    }
+    return r;
+  }
+
+  var gY = 0, gM = 0;
+  function showGanhos(modo) { if (modo !== "pop") { gY = state.viewY; gM = state.viewM; } renderGanhos(); mostrar("viewGanhos", modo === "pop" ? "pop" : null); }
+
+  function ynHtml(chave, on) {
+    return '<span class="yn" data-yn="' + chave + '"><button type="button" data-v="1" class="' + (on ? "on" : "") + '">Sim</button><button type="button" data-v="0" class="' + (on ? "" : "off") + '">Não</button></span>';
+  }
+  function pctHtml(chave, a) {
+    var outro = a.pct !== 25 && a.pct !== 20;
+    return '<div class="g-row"><span>Percentual</span><span class="seg g-seg" data-pct="' + chave + '"><button type="button" data-v="25" class="' + (a.pct === 25 ? "active" : "") + '">25%</button><button type="button" data-v="20" class="' + (a.pct === 20 ? "active" : "") + '">20%</button><button type="button" data-v="outro" class="' + (outro || a.outro ? "active" : "") + '">Outro</button></span></div>' +
+      (outro || a.outro ? '<div class="g-row"><span>Qual percentual?</span><span class="g-pct"><input type="text" inputmode="decimal" data-pctin="' + chave + '" value="' + (outro ? mostraValor(a.pct) : "") + '" placeholder="30">%</span></div><p class="g-mini" data-pcterr="' + chave + '"></p>' : '') +
+      '<p class="g-mini">25%: servidor estadual ou federal · 20%: CLT · Horário noturno: 22h às 5h.</p>';
+  }
+  function valorHtml(chave, v, ph) { return '<span class="g-money">R$<input type="text" inputmode="decimal" data-money="' + chave + '" value="' + mostraValor(v) + '" placeholder="' + (ph || "0") + '"></span>'; }
+
+  function renderGanhos() {
+    el.gMes.textContent = cap(MESES[gM]) + " de " + gY;
+    var h = "";
+    if (!G.tipo) {
+      h = '<div class="es-q">Como você recebe?</div>' +
+        '<button type="button" class="es-op" data-tipo="salario"><span class="es-ic">💼</span><span><b>Salário fixo</b><small>Servidor público, CLT</small></span></button>' +
+        '<button type="button" class="es-op" data-tipo="plantao"><span class="es-ic">🩺</span><span><b>Por plantão / extra</b><small>Médico, autônomo ou quem faz plantão extra</small></span></button>' +
+        '<button type="button" class="es-op" data-tipo="ambos"><span class="es-ic">➕</span><span><b>Os dois</b><small>Salário e plantões extras pagos à parte</small></span></button>';
+      el.gConteudo.innerHTML = h; return;
+    }
+    var r = calcular(gY, gM);
+    var nomes = { salario: "Salário fixo", plantao: "Por plantão / extra", ambos: "Salário e extras" };
+    h += '<div class="g-tipo">Você recebe: <b>' + nomes[G.tipo] + '</b> <button type="button" class="g-link" data-acao="trocar">trocar</button></div>';
+
+    h += '<div class="tot g-tot"><small>' + (r.aprox ? "TOTAL APROXIMADO DE " : "PREVISTO PARA ") + MESES[gM].toUpperCase() + '</small><b>' + (r.aprox ? "≈ " : "") + reaisCurto(r.total) + '</b>' +
+      (G.tipo === "plantao" ? '<span>Até hoje: ' + reaisCurto(r.ate) + '</span>' : '<span>' + plural(r.plantoes, "plantão", "plantões") + ' · ' + fmtDur(r.min) + ' no mês</span>') + '</div>';
+
+    if (G.tipo === "salario" || G.tipo === "ambos") {
+      h += '<div class="g-blk"><div class="g-h">💼 Salário</div><div class="g-row"><span>Salário mensal</span>' + valorHtml("salario", G.salario, "Ex.: 4.200") + '</div>' +
+        '<div class="g-row g-q"><span>Recebe adicional noturno' + (G.tipo === "ambos" ? " no salário" : "") + '?</span>' + ynHtml("sal", G.adicSal.on) + '</div>' +
+        '<p class="g-mini">Se o seu salário é subsídio (parcela única) e já inclui o adicional noturno, marque Não.</p>' +
+        (G.adicSal.on ? pctHtml("sal", G.adicSal) : "") + '</div>';
+      if (G.salario && r.sal) {
+        h += '<div class="g-card azul"><small>SEU SALÁRIO DÁ</small><b>' + reais(r.sal.porHora) + '</b><span>por hora trabalhada · ' + reaisCurto(r.sal.porPlantao) + ' por plantão</span></div>';
+        if (G.adicSal.on && r.sal.adic) h += '<div class="g-card noite"><small>SEU ADICIONAL NOTURNO DÁ</small><b>≈ ' + reais(r.sal.adicHora) + '</b><span>por hora noturna · ≈ ' + reaisCurto(r.sal.n ? r.sal.adic / r.sal.n : 0) + ' por plantão</span></div>';
+      }
+      h += '<div class="h-card"><div class="h-k"><span>Plantões em ' + MESES[gM] + '</span><b>' + (r.sal ? r.sal.n : 0) + '</b></div><div class="h-k"><span>Horas em ' + MESES[gM] + '</span><b>' + fmtDur((r.sal ? r.sal.horas : 0) * 60) + '</b></div>' +
+        (r.sal && r.sal.not ? '<div class="h-k"><span>Horas noturnas (22h às 5h)</span><b>' + fmtDur(r.sal.not * 60) + '</b></div>' : '') + '</div>';
+    }
+    if (G.tipo === "plantao") {
+      state.locais.forEach(function (l) {
+        var cfg = cfgLocal(l.id);
+        h += '<div class="g-blk"><div class="g-h"><span class="dot" style="background:' + l.cor + '"></span>' + esc(l.nome) + '</div>' +
+          '<div class="g-row"><span>Recebo</span><span class="seg g-seg" data-modoval="' + l.id + '"><button type="button" data-v="plantao" class="' + (cfg.modo !== "hora" ? "active" : "") + '">Por plantão</button><button type="button" data-v="hora" class="' + (cfg.modo === "hora" ? "active" : "") + '">Por hora</button></span></div>' +
+          '<div class="g-row"><span>Valor ' + (cfg.modo === "hora" ? "da hora" : "do plantão") + '</span>' + valorHtml("loc." + l.id, cfg.valor) + '</div>' +
+          '<div class="g-row"><span>Valor do extra <small>(se for diferente)</small></span>' + valorHtml("ext." + l.id, cfg.valorExtra, cfg.valor ? mostraValor(cfg.valor) : "igual") + '</div>' +
+          '<div class="g-row g-q"><span>Adicional noturno pago à parte?</span>' + ynHtml("loc." + l.id, cfg.adic.on) + '</div>' +
+          '<p class="g-mini">Normalmente o valor do plantão já é fechado. Marque Sim só se o adicional noturno é pago à parte.</p>' +
+          (cfg.adic.on ? pctHtml("loc." + l.id, cfg.adic) : "") + '</div>';
+      });
+    }
+    if (G.tipo === "ambos") {
+      var ex = G.extra;
+      h += '<div class="g-blk"><div class="g-h">➕ Plantões extras</div>' +
+        '<div class="g-row"><span>Recebo</span><span class="seg g-seg" data-modoval="extra"><button type="button" data-v="plantao" class="' + (ex.modo !== "hora" ? "active" : "") + '">Por plantão</button><button type="button" data-v="hora" class="' + (ex.modo === "hora" ? "active" : "") + '">Por hora</button></span></div>' +
+        '<div class="g-row"><span>Valor ' + (ex.modo === "hora" ? "da hora" : "do extra") + '</span>' + valorHtml("extra", ex.valor) + '</div>' +
+        '<div class="g-row g-q"><span>Recebe adicional noturno nos extras?</span>' + ynHtml("extra", ex.adic.on) + '</div>' +
+        '<p class="g-mini">Normalmente o valor do plantão já é fechado. Marque Sim só se o adicional noturno é pago à parte.</p>' +
+        (ex.adic.on ? pctHtml("extra", ex.adic) : "") + '</div>';
+    }
+    if (r.avisos.length) h += '<div class="h-aviso">Coloque o valor de <b>' + r.avisos.map(esc).join(", ") + '</b> para entrar na conta.</div>';
+    if (r.aprox) h += '<div class="g-warn">Valor do adicional noturno estimado. Confira o valor real com o RH do seu órgão.</div>';
+    if (G.tipo !== "salario") h += '<button type="button" class="g-btn g-sec" data-acao="extra">+ Plantão extra</button>';
+    h += '<button type="button" class="g-btn" data-acao="extrato">Ver extrato</button>';
+    if (G.tipo === "salario") h += '<p class="g-mini" style="text-align:center">Recebe algum plantão extra à parte? Troque para "Os dois".</p>';
+
+    var meses = Object.keys(G.salvos).sort().reverse();
+    if (meses.length) {
+      h += '<div class="sec">Meses salvos</div><div class="group">' + meses.map(function (ym) {
+        var s = G.salvos[ym], q = ym.split("-");
+        return '<button type="button" class="gitem" data-salvo="' + ym + '"><span class="t">' + cap(MESES[+q[1] - 1]) + ' de ' + q[0] + '<small>Salvo em ' + fmtKey(s.data) + (s.info ? ' · ' + esc(s.info) : '') + '</small></span><b>' + (s.aprox ? "≈ " : "") + reaisCurto(s.total) + '</b><span class="chev">›</span></button>';
+      }).join("") + '</div>';
+    }
+    el.gConteudo.innerHTML = h;
+  }
+
+  el.gConteudo.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || !el.gConteudo.contains(b)) return;
+    var ds = b.dataset, pai = b.parentNode && b.parentNode.dataset ? b.parentNode.dataset : {};
+    if (ds.tipo) { G.tipo = ds.tipo; salvarGanhos(); renderGanhos(); return; }
+    if (ds.acao === "trocar") { G.tipo = null; salvarGanhos(); renderGanhos(); return; }
+    if (ds.acao === "extrato") { abrirExtrato(); return; }
+    if (ds.acao === "extra") { abrirExtras(); return; }
+    if (ds.salvo) { abrirExtrato(ds.salvo); return; }
+    if (pai.yn) { alvoAdic(pai.yn).on = ds.v === "1"; salvarGanhos(); renderGanhos(); return; }
+    if (pai.pct) {
+      var a = alvoAdic(pai.pct);
+      if (ds.v === "outro") { a.outro = true; } else { a.pct = +ds.v; a.outro = false; }
+      salvarGanhos(); renderGanhos(); return;
+    }
+    if (pai.modoval) {
+      var c = pai.modoval === "extra" ? G.extra : cfgLocal(pai.modoval);
+      c.modo = ds.v; salvarGanhos(); renderGanhos(); return;
+    }
+  });
+  function alvoAdic(chave) {
+    if (chave === "sal") return G.adicSal;
+    if (chave === "extra") return G.extra.adic;
+    return cfgLocal(chave.slice(4)).adic;
+  }
+  el.gConteudo.addEventListener("change", function (ev) {
+    var i = ev.target, ds = i.dataset || {};
+    if (ds.money) {
+      var v = lerValor(i.value);
+      if (ds.money === "salario") G.salario = v;
+      else if (ds.money === "extra") G.extra.valor = v;
+      else if (ds.money.indexOf("loc.") === 0) cfgLocal(ds.money.slice(4)).valor = v;
+      else if (ds.money.indexOf("ext.") === 0) cfgLocal(ds.money.slice(4)).valorExtra = v;
+      salvarGanhos(); renderGanhos();
+    } else if (ds.pctin) {
+      var p = lerValor(i.value), a = alvoAdic(ds.pctin);
+      if (p === null || p < 1 || p > 100) { var e = el.gConteudo.querySelector('[data-pcterr="' + ds.pctin + '"]'); if (e) e.textContent = "Digite um número entre 1 e 100."; return; }
+      a.pct = p; a.outro = true; salvarGanhos(); renderGanhos();
+    }
+  });
+  document.getElementById("gPrev").addEventListener("click", function () { gM--; if (gM < 0) { gM = 11; gY--; } renderGanhos(); });
+  document.getElementById("gNext").addEventListener("click", function () { gM++; if (gM > 11) { gM = 0; gY++; } renderGanhos(); });
+
+  // ---------- LANÇAR PLANTÕES EXTRAS ----------
+  var exLoc = null, exModo = "cal";
+  function abrirExtras() {
+    exLoc = (byId(state.activeId) || state.locais[0] || {}).id; exModo = "cal";
+    renderExtras(); el.gExtraBack.hidden = false;
+  }
+  function renderExtras() {
+    var l = byId(exLoc); if (!l) return;
+    var ym = ymDe(gY, gM), man = (G.manuais[ym] || {})[l.id] || { q: 0, h: (duracaoMin(horarioDe(l, "P")) || 720) / 60 };
+    var h = '<div class="modal-head"><h3>Plantões extras</h3><button class="modal-x" type="button" data-x="1" aria-label="Fechar">✕</button></div><p class="m-status">' + cap(MESES[gM]) + ' de ' + gY + '</p>';
+    if (state.locais.length > 1) h += '<div class="presets" style="margin-bottom:10px">' + state.locais.map(function (x) { return '<button type="button" class="preset' + (x.id === l.id ? " active" : "") + '" data-exloc="' + x.id + '">' + esc(x.nome) + '</button>'; }).join("") + '</div>';
+    h += '<div class="seg g-seg" style="margin-bottom:12px"><button type="button" data-exmodo="cal" class="' + (exModo === "cal" ? "active" : "") + '">Marcar no calendário</button><button type="button" data-exmodo="qtd" class="' + (exModo === "qtd" ? "active" : "") + '">Só a quantidade</button></div>';
+    if (exModo === "cal") {
+      var first = new Date(Date.UTC(gY, gM, 1)).getUTCDay(), total = new Date(Date.UTC(gY, gM + 1, 0)).getUTCDate();
+      h += '<div class="ex-cal">' + DOW.map(function (d) { return '<span class="ex-dow">' + d.charAt(0) + '</span>'; }).join("");
+      for (var i = 0; i < first; i++) h += '<span></span>';
+      for (var d = 1; d <= total; d++) {
+        var k = keyOf(gY, gM, d), a = l.adj && l.adj[k], esc2 = isWork(l, gY, gM, d) && !a;
+        var cls = a && a.tipo === "extra" ? "sel" : esc2 ? "esc" : "";
+        h += '<button type="button" class="ex-d ' + cls + '" data-exdia="' + d + '"' + (cls === "esc" ? " disabled" : "") + '>' + d + '</button>';
+      }
+      h += '</div><p class="g-mini">Toque nos dias em que fez plantão extra. Os dias da sua escala ficam apagados.</p>';
+    } else {
+      h += '<div class="g-row"><span>Quantos extras?</span><div class="st-num"><button type="button" data-exq="-1">−</button><span>' + man.q + '</span><button type="button" data-exq="1">+</button></div></div>' +
+        '<div class="g-row"><span>Horas de cada um</span><div class="st-num"><button type="button" data-exh="-1">−</button><span>' + man.h + 'h</span><button type="button" data-exh="1">+</button></div></div>' +
+        '<p class="g-mini">Use quando não lembrar os dias. Sem o dia, o app não calcula adicional noturno desses extras.</p>';
+    }
+    h += '<button type="button" class="done" data-x="1">Pronto</button>';
+    el.gExtra.innerHTML = h;
+  }
+  el.gExtra.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    var ds = b.dataset, l = byId(exLoc), ym = ymDe(gY, gM);
+    if (ds.x) { el.gExtraBack.hidden = true; save(); salvarGanhos(); renderGanhos(); return; }
+    if (ds.exloc) exLoc = ds.exloc;
+    else if (ds.exmodo) exModo = ds.exmodo;
+    else if (ds.exdia && l) {
+      var k = keyOf(gY, gM, +ds.exdia); l.adj = l.adj || {};
+      if (l.adj[k] && l.adj[k].tipo === "extra") delete l.adj[k];
+      else if (!l.adj[k]) l.adj[k] = { tipo: "extra", trabalha: true, colega: "", obs: "", nota: "Plantão extra", link: null };
+      save();
+    } else if ((ds.exq || ds.exh) && l) {
+      G.manuais[ym] = G.manuais[ym] || {};
+      var man = G.manuais[ym][l.id] || { q: 0, h: (duracaoMin(horarioDe(l, "P")) || 720) / 60 };
+      if (ds.exq) man.q = Math.max(0, Math.min(31, man.q + (+ds.exq)));
+      if (ds.exh) man.h = Math.max(1, Math.min(48, man.h + (+ds.exh)));
+      G.manuais[ym][l.id] = man; salvarGanhos();
+    }
+    renderExtras();
+  });
+  el.gExtraBack.addEventListener("click", function (e) { if (e.target === el.gExtraBack) { el.gExtraBack.hidden = true; renderGanhos(); } });
+
+  // ---------- EXTRATO, SALVAR, COMPARTILHAR ----------
+  var extratoAtual = null;
+  function abrirExtrato(ymSalvo) {
+    if (ymSalvo) {
+      var s = G.salvos[ymSalvo], q = ymSalvo.split("-");
+      extratoAtual = { ym: ymSalvo, titulo: cap(MESES[+q[1] - 1]) + " de " + q[0], linhas: s.linhas, total: s.total, aprox: s.aprox, info: s.info, salvoEm: s.data };
+    } else {
+      var r = calcular(gY, gM);
+      extratoAtual = { ym: ymDe(gY, gM), titulo: cap(MESES[gM]) + " de " + gY, linhas: r.linhas.map(function (x) { return { t: x.t, v: x.v, cls: x.cls }; }), total: r.total, aprox: r.aprox,
+        info: plural(r.plantoes, "plantão", "plantões") + " · " + fmtDur(r.min) };
+    }
+    renderExtrato();
+    mostrar("viewExtrato", "push", function () { showGanhos("pop"); });
+  }
+  function renderExtrato() {
+    var x = extratoAtual;
+    var h = '<div class="g-mes-t">' + x.titulo + '</div><div class="g-rec">' + (x.linhas.length ? x.linhas.map(function (l) {
+      return '<div class="g-l ' + (l.cls || "") + '"><span>' + esc(l.t) + '</span><b>' + (l.v < 0 ? "− " : l.cls === "aprox" ? "≈ " : "") + reais(Math.abs(l.v)) + '</b></div>';
+    }).join("") : '<div class="g-l"><span>Nada lançado neste mês</span><b>—</b></div>') +
+      '<div class="g-l tt"><span>Total' + (x.aprox ? " aproximado" : "") + '</span><b>' + (x.aprox ? "≈ " : "") + reais(x.total) + '</b></div></div>' +
+      '<p class="g-mini">' + esc(x.info || "") + (x.salvoEm ? " · Salvo em " + fmtKey(x.salvoEm) : "") + '</p>' +
+      (x.aprox ? '<div class="g-warn">Valor do adicional noturno estimado. Confira o valor real com o RH do seu órgão.</div>' : '') +
+      '<div class="g-btns"><button type="button" class="g-btn g-sec" id="exCompartilhar">Compartilhar</button>' +
+      (x.salvoEm ? '<button type="button" class="g-btn perigo" id="exApagar">Apagar</button>' : '<button type="button" class="g-btn" id="exSalvar">Salvar extrato</button>') + '</div>';
+    el.exConteudo.innerHTML = h;
+    document.getElementById("exCompartilhar").addEventListener("click", compartilharExtrato);
+    var sv = document.getElementById("exSalvar");
+    if (sv) sv.addEventListener("click", function () {
+      el.gConfTit.textContent = "Salvar o extrato de " + x.titulo.toLowerCase() + "?";
+      el.gConfTxt.textContent = "Total " + (x.aprox ? "aproximado " : "") + "de " + reais(x.total) + ". Você pode ver e compartilhar depois em Meses salvos.";
+      el.gConfOk.textContent = "Salvar"; el.gConfOk.className = "done";
+      gConfAcao = function () { G.salvos[x.ym] = { linhas: x.linhas, total: x.total, aprox: x.aprox, info: x.info, data: todayStr() }; salvarGanhos(); x.salvoEm = todayStr(); renderExtrato(); toast("Extrato salvo"); };
+      el.gConfBack.hidden = false;
+    });
+    var ap = document.getElementById("exApagar");
+    if (ap) ap.addEventListener("click", function () {
+      el.gConfTit.textContent = "Apagar o extrato salvo de " + x.titulo.toLowerCase() + "?";
+      el.gConfTxt.textContent = "Só o extrato salvo é apagado. Sua escala continua igual.";
+      el.gConfOk.textContent = "Apagar"; el.gConfOk.className = "done perigo-bg";
+      gConfAcao = function () { delete G.salvos[x.ym]; salvarGanhos(); showGanhos("pop"); toast("Extrato apagado"); };
+      el.gConfBack.hidden = false;
+    });
+  }
+  el.exVoltar.addEventListener("click", function () { showGanhos("pop"); });
+  var gConfAcao = null;
+  el.gConfNao.addEventListener("click", function () { el.gConfBack.hidden = true; });
+  el.gConfOk.addEventListener("click", function () { el.gConfBack.hidden = true; if (gConfAcao) gConfAcao(); gConfAcao = null; });
+  el.gConfBack.addEventListener("click", function (e) { if (e.target === el.gConfBack) el.gConfBack.hidden = true; });
+
+  function compartilharExtrato() {
+    var x = extratoAtual, W = 1080, pad2 = 80, lh = 92;
+    var Hh = 360 + x.linhas.length * lh + 260 + (x.aprox ? 90 : 0);
+    var c = document.createElement("canvas"); c.width = W; c.height = Hh;
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, Hh);
+    g.fillStyle = "#1450ff"; g.fillRect(0, 0, W, 16);
+    g.fillStyle = "#0b0b0c"; g.font = "800 58px -apple-system, system-ui, sans-serif"; g.fillText("Meu extrato", pad2, 140);
+    g.fillStyle = "#6c6c70"; g.font = "600 40px -apple-system, system-ui, sans-serif"; g.fillText(x.titulo, pad2, 200);
+    var yy = 300;
+    g.font = "500 36px -apple-system, system-ui, sans-serif";
+    x.linhas.forEach(function (l) {
+      g.fillStyle = "#3a3a3c"; g.textAlign = "left";
+      var t = l.t.length > 38 ? l.t.slice(0, 37) + "…" : l.t; g.fillText(t, pad2, yy);
+      g.textAlign = "right"; g.fillStyle = l.v < 0 ? "#dc2626" : "#0b0b0c";
+      g.fillText((l.v < 0 ? "− " : l.cls === "aprox" ? "≈ " : "") + reais(Math.abs(l.v)), W - pad2, yy);
+      g.strokeStyle = "#e5e5ea"; g.lineWidth = 2; g.beginPath(); g.moveTo(pad2, yy + 32); g.lineTo(W - pad2, yy + 32); g.stroke();
+      yy += lh;
+    });
+    g.strokeStyle = "#0b0b0c"; g.lineWidth = 4; g.beginPath(); g.moveTo(pad2, yy - 30); g.lineTo(W - pad2, yy - 30); g.stroke();
+    g.textAlign = "left"; g.fillStyle = "#0b0b0c"; g.font = "800 48px -apple-system, system-ui, sans-serif"; g.fillText("Total" + (x.aprox ? " aproximado" : ""), pad2, yy + 40);
+    g.textAlign = "right"; g.fillText((x.aprox ? "≈ " : "") + reais(x.total), W - pad2, yy + 40);
+    yy += 120;
+    if (x.aprox) { g.textAlign = "left"; g.fillStyle = "#6b4b00"; g.font = "500 30px -apple-system, system-ui, sans-serif"; g.fillText("Adicional noturno estimado. Confira com o RH do seu órgão.", pad2, yy); yy += 90; }
+    g.textAlign = "left"; g.fillStyle = "#1450ff"; g.font = "900 44px 'MP Redonda', -apple-system, system-ui, sans-serif"; g.fillText("meu plantão", pad2, Hh - 70);
+    g.textAlign = "right"; g.fillStyle = "#8e8e93"; g.font = "600 28px -apple-system, system-ui, sans-serif"; g.fillText("O aplicativo auxiliar do plantonista.", W - pad2, Hh - 74);
+    c.toBlob(function (blob) {
+      if (!blob) { toast("Não deu para gerar a imagem"); return; }
+      var nome = "extrato-" + x.ym + ".png";
+      var file = null; try { file = new File([blob], nome, { type: "image/png" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Meu extrato · " + x.titulo }).catch(function () {});
+      } else {
+        try {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
+          document.body.appendChild(a); a.click(); a.remove();
+          toast("Imagem salva");
+        } catch (e) { toast("Não deu para compartilhar por aqui"); }
+      }
+    }, "image/png");
+  }
 
   // trocar de mês: pelas setinhas ou arrastando o dedo para o lado
   var mesT = null;
@@ -1651,6 +2456,7 @@
     }
   } catch (e) {}
   carregarPerfil();
+  carregarGanhos();
   (function padronizarSalvos() {
     state.locais.forEach(function (l) {
       if (l.nome && l.nome !== "Novo local") l.nome = corrigirNome(l.nome);
