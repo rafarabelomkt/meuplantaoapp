@@ -523,6 +523,16 @@
   .ex-d.sel { background: var(--adj); color: #fff; font-weight: 700; }
   .ex-d.esc { opacity: .35; cursor: default; }
   .done.perigo-bg { background: var(--danger); }
+
+  /* puxar para atualizar */
+  html, body { overscroll-behavior-y: none; }
+  .ptr { position: fixed; left: 50%; top: 0; z-index: 60; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%;
+    background: var(--surface); box-shadow: 0 2px 10px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center;
+    transform: translateY(-60px); opacity: 0; pointer-events: none; }
+  .ptr svg { width: 22px; height: 22px; color: var(--accent); }
+  .ptr.solto { transition: transform .2s ease, opacity .2s ease; }
+  .ptr.girando svg { animation: ptrGira .7s linear infinite; }
+  @keyframes ptrGira { to { transform: rotate(360deg); } }
 </style>
 
 <div class="splash" id="splash" aria-hidden="true">
@@ -748,6 +758,8 @@
     </div>
   </div>
 </div>
+
+<div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></div>
 
 <!-- MODAL DE AJUSTE -->
 <div class="modal-back" id="modalBack" hidden>
@@ -1322,7 +1334,7 @@
     var aindaExiste = byId(state.editingId);
     if (aindaExiste && aindaExiste.nome !== "Novo local") aindaExiste.nome = corrigirNome(aindaExiste.nome).slice(0, 40);
     save();
-    if (cfgDe === "perfil") showPerfil("pop"); else showLoc("pop");
+    if (cfgDe === "perfil") showPerfil("pop"); else if (cfgDe === "ganhos") showGanhos("pop"); else showLoc("pop");
   }
   function novoLocal(de) {
     var loc = { id: uid(), nome: "Novo local", cor: nextColor(), start: "", work: 1, off: 1, adj: {} };
@@ -1343,15 +1355,58 @@
       aplicarEscala(loc, cfgEsc);
       loc.nome = corrigirNome(nm).slice(0, 40); state.activeId = loc.id; save();
     }
-    showCal("pop");
+    if (cfgDe === "ganhos") { showGanhos("pop"); toast("Horário salvo"); } else showCal("pop");
   });
   el.delLoc.addEventListener("click", function () {
     if (state.locais.length <= 1) return;
     state.locais = state.locais.filter(function (l) { return l.id !== state.editingId; });
     if (state.activeId === state.editingId) state.activeId = "todos";
     save();
-    if (cfgDe === "perfil") showPerfil("pop"); else showLoc("pop");
+    if (cfgDe === "perfil") showPerfil("pop"); else if (cfgDe === "ganhos") showGanhos("pop"); else showLoc("pop");
   });
+
+  // puxar a tela para baixo no topo para recarregar o app (os dados ficam guardados)
+  (function () {
+    var ptr = document.getElementById("ptr"), y0 = null, x0 = 0, dist = 0, ativo = false, LIM = 80;
+    function algoAberto() {
+      return [el.modalBack, el.confBack, el.crop, el.gExtraBack, el.gConfBack].some(function (m) { return m && !m.hidden; });
+    }
+    function pos(d) {
+      var p = Math.min(d, 130);
+      ptr.style.transform = "translateY(" + (p * 0.75 - 50) + "px) rotate(" + (p * 2.4) + "deg)";
+      ptr.style.opacity = Math.min(1, p / 50);
+    }
+    document.addEventListener("touchstart", function (e) {
+      y0 = null; ativo = false; dist = 0;
+      if (e.touches.length !== 1 || window.scrollY > 0 || algoAberto()) return;
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+      ptr.classList.remove("solto", "girando");
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (y0 === null) return;
+      var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+      if (!ativo) {
+        if (dy > 12 && dy > dx * 1.5 && window.scrollY <= 0) ativo = true;
+        else if (dx > 12 || dy < -5) { y0 = null; return; }
+        else return;
+      }
+      dist = Math.max(0, dy - 12) * 0.6;
+      pos(dist);
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("touchend", function () {
+      if (y0 === null || !ativo) { y0 = null; return; }
+      y0 = null; ativo = false;
+      ptr.classList.add("solto");
+      if (dist >= LIM) {
+        ptr.style.transform = "translateY(22px)"; ptr.style.opacity = 1;
+        ptr.classList.add("girando");
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        setTimeout(function () { location.reload(); }, 450);
+      } else { ptr.style.transform = "translateY(-60px)"; ptr.style.opacity = 0; }
+    });
+  })();
 
   // voltar arrastando da borda esquerda, como no iPhone
   var toqueX = null, toqueY = 0;
@@ -2175,7 +2230,12 @@
         '<div class="g-row g-q"><span>Recebe adicional noturno' + (G.tipo === "ambos" ? " no salário" : "") + '?</span>' + ynHtml("sal", G.adicSal.on) + '</div>' +
         '<p class="g-mini">Se o seu salário é subsídio (parcela única) e já inclui o adicional noturno, marque Não.</p>' +
         (G.adicSal.on ? pctHtml("sal", G.adicSal) : "") + '</div>';
-      if (G.salario && r.sal) {
+      var semHor = state.locais.filter(function (l) { return l.start && !horarioDe(l, "P") && !horarioDe(l, "N"); });
+      if (G.salario && r.sal && semHor.length && !r.sal.horas) {
+        h += '<div class="h-aviso">Para calcular quanto seu salário dá <b>por hora</b>' + (G.adicSal.on ? ' e o <b>adicional noturno</b>' : '') +
+          ', falta colocar o horário do seu plantão em <b>' + esc(semHor[0].nome) + '</b>.' +
+          '<button type="button" class="g-btn" data-acao="horario" data-loc="' + semHor[0].id + '">Colocar o horário</button></div>';
+      } else if (G.salario && r.sal) {
         h += '<div class="g-card azul"><small>SEU SALÁRIO DÁ</small><b>' + reais(r.sal.porHora) + '</b><span>por hora trabalhada · ' + reaisCurto(r.sal.porPlantao) + ' por plantão</span></div>';
         if (G.adicSal.on && r.sal.adic) h += '<div class="g-card noite"><small>SEU ADICIONAL NOTURNO DÁ</small><b>≈ ' + reais(r.sal.adicHora) + '</b><span>por hora noturna · ≈ ' + reaisCurto(r.sal.n ? r.sal.adic / r.sal.n : 0) + ' por plantão</span></div>';
       }
@@ -2225,6 +2285,7 @@
     if (ds.tipo) { G.tipo = ds.tipo; salvarGanhos(); renderGanhos(); return; }
     if (ds.acao === "trocar") { G.tipo = null; salvarGanhos(); renderGanhos(); return; }
     if (ds.acao === "extrato") { abrirExtrato(); return; }
+    if (ds.acao === "horario") { showCfg(ds.loc, "ganhos"); return; }
     if (ds.acao === "extra") { abrirExtras(); return; }
     if (ds.salvo) { abrirExtrato(ds.salvo); return; }
     if (pai.yn) { alvoAdic(pai.yn).on = ds.v === "1"; salvarGanhos(); renderGanhos(); return; }

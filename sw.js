@@ -1,7 +1,7 @@
 // Guarda o app no celular para abrir mesmo sem internet.
 // Com internet, sempre busca a versão mais nova; sem internet, usa a cópia guardada.
 // Ao publicar uma versão nova, troque o número abaixo.
-const VERSAO = "meu-plantao-v12";
+const VERSAO = "meu-plantao-v13";
 const ARQUIVOS = [
   "./",
   "./index.html",
