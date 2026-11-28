@@ -110,7 +110,7 @@
     width: 5px; height: 5px; border-radius: 50%; background: #fff;
   }
 
-  @keyframes dayin { from { opacity: 0; transform: translateY(14px) scale(.82); } to { opacity: 1; transform: none; } }
+  @keyframes dayin { from { opacity: 0; transform: translateY(14px) scale(.82); } to { transform: none; } }
   #daysGrid .day:not(.empty) { animation: dayin .5s cubic-bezier(.2,.8,.25,1) both; animation-delay: calc(var(--i, 0) * 22ms); }
   @keyframes fadeup { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { #daysGrid .day, .cal-nav { animation: none !important; } }
@@ -266,6 +266,130 @@
   .m-actions .done { margin-top: 0; flex: 1; }
   .m-remove { border: 1px solid var(--border); background: transparent; color: var(--danger); border-radius: var(--radius); padding: 0 16px; font-size: .95rem; font-weight: 500; cursor: pointer; font-family: inherit; flex: none; }
   .m-remove:active { background: rgba(220,38,38,.08); }
+
+  /* ---- telas novas: primeiro acesso, perfil, edição, ajuda, foto ---- */
+  [hidden] { display: none !important; }
+  html, body { overflow-x: hidden; }
+  @keyframes pushIn { from { transform: translateX(100%); } to { transform: none; } }
+  @keyframes popIn { from { transform: translateX(-22%); opacity: .5; } to { transform: none; opacity: 1; } }
+  main.push { animation: pushIn .32s cubic-bezier(.2,.8,.25,1) both; }
+  main.pop { animation: popIn .28s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { main.push, main.pop { animation: none; } }
+
+  .st-brand { display: flex; align-items: center; gap: 8px; color: var(--accent); font-family: "MP Redonda", -apple-system, system-ui, sans-serif; font-weight: 900; font-size: 1.15rem; margin: 4px 0 20px; }
+  .st-brand svg { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+  .st-title { margin: 0 0 6px; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; }
+  .st-sub { margin: 0 0 22px; color: var(--muted); }
+  .st-custom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .st-lbl { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .st-num { display: flex; align-items: center; gap: 8px; }
+  .st-num button { width: 44px; height: 44px; border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); border-radius: 11px; font-size: 1.3rem; cursor: pointer; }
+  .st-num span { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .st-resumo { border-radius: var(--radius); background: var(--accent-soft); padding: 14px 16px; margin: 4px 0 2px; }
+  .st-resumo b { display: block; font-size: 1.02rem; }
+  .st-resumo span.s { display: block; color: var(--muted); font-size: .88rem; margin-top: 3px; }
+  .st-strip { display: flex; gap: 5px; margin-top: 11px; flex-wrap: wrap; }
+  .st-strip i { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-style: normal; font-size: .74rem; display: flex; align-items: center; justify-content: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .st-strip i.w { background: var(--accent); color: #fff; font-weight: 700; }
+  .st-strip i.h { box-shadow: inset 0 0 0 2.5px var(--today); }
+  .st-erro { color: var(--danger); font-size: .86rem; margin: 10px 0 0; min-height: 1.3em; }
+  .done:disabled { opacity: .4; cursor: default; }
+
+  .pf-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pf-avatar { position: relative; width: 108px; height: 108px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; flex: none; }
+  .pf-avatar .in { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; }
+  .pf-avatar .in img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+  .pf-avatar .in svg { width: 52%; height: 52%; }
+  .pf-cam { position: absolute; right: 1px; bottom: 1px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); display: flex; align-items: center; justify-content: center; }
+  .pf-cam svg { width: 16px; height: 16px; }
+  .pf-nome { margin-top: 12px; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+  .pf-nome.vazio { color: var(--muted); font-weight: 600; font-size: .98rem; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+  .chips:empty { display: none; }
+  .chip { font-size: .82rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+  .chip button { border: 0; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); width: 20px; height: 20px; border-radius: 50%; font-size: .7rem; cursor: pointer; padding: 0; line-height: 1; flex: none; }
+  .pf-edit { margin-top: 14px; padding: 10px 22px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); font-weight: 600; font-size: .95rem; cursor: pointer; font-family: inherit; }
+  .pf-edit:active { background: var(--accent-soft); }
+  .sec { margin: 26px 0 8px; padding-left: 4px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .group { border-radius: var(--radius); background: var(--surface-2); overflow: hidden; }
+  .gitem { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 0; border-top: 1px solid var(--border); width: 100%; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+  .gitem:first-child { border-top: 0; }
+  .gitem:not(.nohover):active { background: var(--accent-soft); }
+  .gitem.nohover { cursor: default; flex-wrap: wrap; }
+  .gitem .t { flex: 1; min-width: 0; font-size: .98rem; overflow-wrap: anywhere; }
+  .gitem .t small { display: block; color: var(--muted); font-size: .78rem; }
+  .gitem .chev { color: var(--muted); font-size: 1.25rem; flex: none; }
+  .gitem.add { color: var(--accent); font-weight: 600; }
+  .edit-b { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 9px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--accent); font-size: .62rem; font-weight: 700; line-height: 1.1; }
+  .edit-b svg { width: 17px; height: 17px; }
+  .gic { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .gic svg { width: 18px; height: 18px; }
+
+  .ed-nav { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 14px; }
+  .ed-nav b { font-size: 1.05rem; }
+  .ed-link { border: 0; background: none; color: var(--accent); font-size: 1rem; font-family: inherit; cursor: pointer; padding: 8px 0; min-width: 76px; text-align: left; }
+  .ed-link.strong { font-weight: 700; text-align: right; }
+  .ed-foto-acoes { display: flex; justify-content: center; gap: 20px; margin-top: 10px; }
+  .ed-foto-acoes button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: .92rem; cursor: pointer; font-family: inherit; padding: 6px 2px; }
+  .ed-foto-acoes button.rem { color: var(--danger); }
+  .ed-chips { justify-content: flex-start; margin: 0 0 10px; }
+  .cargo-add { display: flex; gap: 8px; }
+  .cargo-add input { flex: 1; min-width: 0; }
+  .cargo-add button { width: 48px; flex: none; border: 0; border-radius: 11px; background: var(--accent); color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+  .g-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 4px; line-height: 1.2; text-wrap: balance; }
+  .g-intro { color: var(--muted); margin: 0 0 12px; }
+  .g-step { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .g-step:first-of-type { border-top: 0; }
+  .g-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; font-size: .9rem; }
+  .g-body { flex: 1; min-width: 0; }
+  .g-body b { display: block; font-size: 1rem; line-height: 1.3; }
+  .g-body .s { display: block; color: var(--muted); font-size: .86rem; margin-top: 2px; }
+  .mini { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .mchip { font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .mchip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .minput { min-height: 34px; border: 1px solid var(--border); border-radius: 10px; padding: 0 10px; display: inline-flex; align-items: center; font-size: .84rem; background: var(--surface); }
+  .mdots { display: flex; gap: 5px; }
+  .mdots i { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .72rem; position: relative; }
+  .mdots i.w { background: var(--accent); color: #fff; font-weight: 700; }
+  .mdots i.a { background: var(--adj); color: #fff; font-weight: 700; }
+  .mdots i.c { background: linear-gradient(135deg, #1450ff 0 50%, #ea580c 50% 100%); color: #fff; font-weight: 700; }
+  .mdots i.c::after { content: ""; position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 1.5px #fff; }
+  .mdots i.tp::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2.5px solid var(--accent); }
+  .mleg { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); margin-right: 8px; }
+  .mleg i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .mopt { width: 100%; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: .84rem; background: var(--surface); }
+  .mopt div { padding: 8px 10px; border-top: 1px solid var(--border); }
+  .mopt div:first-child { border-top: 0; }
+  .mopt div.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  #ajCta { margin-top: 20px; }
+  .pv-ok { border-radius: var(--radius); background: color-mix(in srgb, #16a34a 13%, var(--bg)); overflow: hidden; }
+  .pv-ok div { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid color-mix(in srgb, #16a34a 20%, var(--bg)); font-size: .95rem; }
+  .pv-ok div:first-child { border-top: 0; }
+  .pv-ok div::before { content: "✓"; color: #16a34a; font-weight: 800; }
+  .pv-btn { width: 100%; margin-top: 12px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 1rem; font-family: inherit; cursor: pointer; color: var(--accent); }
+  .pv-btn.perigo { color: var(--danger); }
+  .pv-full { margin-top: 18px; font-size: .92rem; }
+  .pv-full h3 { font-size: 1rem; margin: 18px 0 4px; }
+  .pv-full p { margin: 0 0 8px; color: var(--fg); }
+  .pv-full ul { margin: 0 0 8px; padding-left: 20px; }
+  .pv-full .data { color: var(--muted); font-size: .84rem; }
+
+  .crop { position: fixed; inset: 0; z-index: 120; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); touch-action: none; }
+  .crop-top { font-weight: 700; font-size: 1.05rem; }
+  .crop-area { position: relative; width: min(86vw, 340px); aspect-ratio: 1; max-width: 100%; overflow: hidden; touch-action: none; cursor: grab; background: #111; }
+  .crop-area img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: center; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .crop-mask { position: absolute; inset: 0; background: radial-gradient(circle closest-side, transparent 99%, rgba(0,0,0,.62) 100%); pointer-events: none; }
+  .crop-ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.9); pointer-events: none; }
+  .crop-tip { color: #c8c8cc; font-size: .88rem; }
+  #cropZoom { width: min(70vw, 280px); accent-color: #ffc83d; }
+  .crop-bar { display: flex; justify-content: space-between; width: min(86vw, 340px); }
+  .crop-bar button { border: 0; background: none; color: #fff; font-size: 1.05rem; padding: 10px 4px; cursor: pointer; font-family: inherit; }
+  .crop-bar button.usar { color: #ffc83d; font-weight: 700; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: #1c1c1e; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .92rem; z-index: 130; box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: toastIn .25s ease-out both; white-space: nowrap; }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 </style>
 
 <div class="splash" id="splash" aria-hidden="true">
@@ -317,15 +441,6 @@
     </div>
     <div class="list" id="locList"></div>
     <button class="add-btn" id="addLoc">+ Novo local</button>
-    <div class="theme-row">
-      <span>Tema</span>
-      <div class="seg" id="themeSeg">
-        <button data-th="light">Claro</button>
-        <button data-th="dark">Escuro</button>
-        <button data-th="auto">Automático</button>
-      </div>
-    </div>
-    <p class="help-note"><b>Teve permuta, plantão extra ou mudança?</b> Volte ao calendário e toque em cima da data para ajustar.</p>
     <p class="credit">Aplicativo desenvolvido por Rafael Rabelo</p>
   </main>
 
@@ -348,8 +463,9 @@
       <div class="presets" id="presets"></div>
     </div>
     <div class="field">
-      <label for="startDate">Data do primeiro plantão</label>
+      <label for="startDate">Data de início</label>
       <input type="date" id="startDate">
+      <p class="hint">Pode ser a data do seu último plantão.</p>
     </div>
     <div class="field">
       <div class="cycle-row">
@@ -372,9 +488,112 @@
       </div>
       <p class="hint">Trabalha <b id="hintW">1</b> dia(s), folga <b id="hintO">1</b> dia(s) e repete. Ciclo de <b id="hintC">2</b> dias.</p>
     </div>
+    <p class="st-erro" id="cfgErro"></p>
     <button class="done" id="doneCfg">Concluído</button>
     <button class="delete" id="delLoc" hidden>Excluir este local</button>
-    <p class="help-note"><b>Teve permuta, plantão extra ou mudança?</b> Volte ao calendário e toque em cima da data para ajustar.</p>
+    <p class="credit">Aplicativo desenvolvido por Rafael Rabelo</p>
+  </main>
+
+  <!-- PRIMEIRO ACESSO -->
+  <main id="viewStart" hidden>
+    <div class="st-brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#1450ff"/><rect x="25" y="22" width="70" height="10" rx="5" fill="#fff"/><circle cx="38" cy="52" r="9.5" fill="#fff"/><circle cx="60" cy="52" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="82" cy="52" r="9.5" fill="#fff"/><circle cx="38" cy="74" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="60" cy="74" r="9.5" fill="#ffc83d"/><circle cx="82" cy="74" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="38" cy="96" r="9.5" fill="#fff"/><circle cx="60" cy="96" r="7.6" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="3.8"/><circle cx="82" cy="96" r="9.5" fill="#fff"/></svg>meu plantão</div>
+    <h1 class="st-title">Cadastre seu plantão</h1>
+    <p class="st-sub">Três informações e o seu calendário fica pronto. Outros locais você cadastra depois.</p>
+    <div class="field">
+      <label for="stNome">Nome da unidade</label>
+      <input type="text" id="stNome" placeholder="Ex: UBS Centro, Hospital Regional" autocomplete="off" maxlength="40">
+    </div>
+    <div class="field">
+      <label for="stData">Data de início</label>
+      <input type="date" id="stData">
+      <p class="hint">Pode ser a data do seu último plantão.</p>
+    </div>
+    <div class="field">
+      <label>Formato da escala</label>
+      <div class="presets" id="stFormatos"></div>
+      <div class="st-custom" id="stCustom" hidden>
+        <div><span class="st-lbl">Dias de trabalho</span><div class="st-num"><button type="button" data-st="work" data-d="-1" aria-label="menos">−</button><span id="stWork">1</span><button type="button" data-st="work" data-d="1" aria-label="mais">+</button></div></div>
+        <div><span class="st-lbl">Dias de folga</span><div class="st-num"><button type="button" data-st="off" data-d="-1" aria-label="menos">−</button><span id="stOff">1</span><button type="button" data-st="off" data-d="1" aria-label="mais">+</button></div></div>
+      </div>
+    </div>
+    <div class="st-resumo" id="stResumo" hidden></div>
+    <button class="done" id="stConfirmar" disabled>Confirmar</button>
+    <p class="st-erro" id="stErro"></p>
+  </main>
+
+  <!-- MEU PERFIL -->
+  <main id="viewPerfil" hidden>
+    <div class="screen-top">
+      <button class="back" id="pfVoltar">‹ Calendário</button>
+      <h2>Meu perfil</h2>
+    </div>
+    <div class="pf-head">
+      <button class="pf-avatar" id="pfAvatar" type="button" aria-label="Escolher foto">
+        <span class="in" id="pfAvatarIn"></span>
+        <span class="pf-cam"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      </button>
+      <div class="pf-nome" id="pfNome"></div>
+      <div class="chips" id="pfCargos"></div>
+      <button class="pf-edit" id="pfEditar" type="button">Editar perfil</button>
+    </div>
+    <div class="sec">Meus locais</div>
+    <div class="group" id="pfLocais"></div>
+    <div class="sec">Aparência</div>
+    <div class="group">
+      <div class="gitem nohover">
+        <span class="t">Tema</span>
+        <div class="seg" id="themeSeg">
+          <button data-th="light">Claro</button>
+          <button data-th="dark">Escuro</button>
+          <button data-th="auto">Automático</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec">Ajuda</div>
+    <div class="group" id="pfAjuda"></div>
+    <p class="credit">Aplicativo desenvolvido por Rafael Rabelo</p>
+  </main>
+
+  <!-- EDITAR PERFIL -->
+  <main id="viewEdit" hidden>
+    <div class="ed-nav">
+      <button class="ed-link" id="edCancelar" type="button">Cancelar</button>
+      <b>Editar perfil</b>
+      <button class="ed-link strong" id="edSalvar" type="button">Salvar</button>
+    </div>
+    <div class="pf-head">
+      <button class="pf-avatar" id="edAvatar" type="button" aria-label="Escolher foto">
+        <span class="in" id="edAvatarIn"></span>
+        <span class="pf-cam"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      </button>
+      <div class="ed-foto-acoes">
+        <button type="button" id="edFoto">Escolher foto</button>
+        <button type="button" class="rem" id="edRemFoto" hidden>Remover foto</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="edNome">Nome</label>
+      <input type="text" id="edNome" placeholder="Seu nome" autocomplete="off" maxlength="60">
+    </div>
+    <div class="field">
+      <label for="edCargoIn">Cargos</label>
+      <div class="chips ed-chips" id="edCargos" hidden></div>
+      <div class="cargo-add">
+        <input type="text" id="edCargoIn" placeholder="Ex: Enfermeira, Técnico de enfermagem" autocomplete="off" maxlength="40">
+        <button type="button" id="edCargoAdd" aria-label="Adicionar cargo">+</button>
+      </div>
+      <p class="hint">Você pode ter mais de um cargo. Toque no ✕ para tirar.</p>
+    </div>
+  </main>
+
+  <!-- AJUDA (um guia por vez) -->
+  <main id="viewAjuda" hidden>
+    <div class="screen-top">
+      <button class="back" id="ajVoltar">‹ Meu perfil</button>
+      <h2>Ajuda</h2>
+    </div>
+    <div id="ajConteudo"></div>
+    <button class="done" id="ajCta" type="button"></button>
     <p class="credit">Aplicativo desenvolvido por Rafael Rabelo</p>
   </main>
 </div>
@@ -402,6 +621,38 @@
     </div>
   </div>
 </div>
+
+
+<!-- AJUSTAR FOTO -->
+<div class="crop" id="crop" hidden>
+  <div class="crop-top">Ajustar foto</div>
+  <div class="crop-area" id="cropArea">
+    <img id="cropImg" alt="">
+    <div class="crop-mask"></div>
+    <div class="crop-ring"></div>
+  </div>
+  <div class="crop-tip">Arraste e aproxime com os dedos</div>
+  <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom da foto">
+  <div class="crop-bar">
+    <button type="button" id="cropCancelar">Cancelar</button>
+    <button type="button" class="usar" id="cropUsar">Usar foto</button>
+  </div>
+</div>
+<input type="file" id="fotoInput" accept="image/*" hidden>
+
+<!-- CONFIRMAR APAGAR TUDO -->
+<div class="modal-back" id="confBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Apagar todos os seus dados?</h3></div>
+    <p class="m-status">Isso apaga deste celular seus locais, plantões, ajustes, perfil e foto. Não dá para desfazer.</p>
+    <div class="m-actions">
+      <button class="m-remove" id="confCancelar" type="button" style="color:var(--fg)">Cancelar</button>
+      <button class="done" id="confApagar" type="button" style="background:var(--danger)">Apagar tudo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
 
 <script>
 (function () {
@@ -478,7 +729,7 @@
   ["switcher","swSwatch","swName","monthLabel","daysGrid","dowRow","countLine","legend","tapHint",
    "viewCal","viewLoc","viewCfg","locList","cfgTitle","locName","swatches","presets",
    "startDate","workDays","offDays","hintW","hintO","hintC","delLoc",
-   "modalBack","mTitle","mStatus","mTipo","mFields","mRemove","mSave","mClose"].forEach(function (id) { el[id] = document.getElementById(id); });
+   "modalBack","mTitle","mStatus","mTipo","mFields","mRemove","mSave","mClose","cfgErro","viewStart","viewPerfil","viewEdit","viewAjuda","stNome","stData","stFormatos","stCustom","stWork","stOff","stResumo","stConfirmar","stErro","pfVoltar","pfAvatar","pfAvatarIn","pfNome","pfCargos","pfEditar","pfLocais","pfAjuda","edCancelar","edSalvar","edAvatar","edAvatarIn","edFoto","edRemFoto","edNome","edCargos","edCargoIn","edCargoAdd","ajVoltar","ajConteudo","ajCta","crop","cropArea","cropImg","cropZoom","cropCancelar","cropUsar","fotoInput","confBack","confCancelar","confApagar","toast"].forEach(function (id) { el[id] = document.getElementById(id); });
 
   DOW.forEach(function (d) { var s = document.createElement("div"); s.className = "dow"; s.textContent = d; el.dowRow.appendChild(s); });
 
@@ -548,6 +799,10 @@
       }
 
       if (keyOf(y, m, d) === tStr) cell.classList.add("today");
+      // plantão que já passou: só a cor fica mais clara (folgas, ajustes e números não mudam)
+      if (keyOf(y, m, d) < tStr && cell.classList.contains("work") && !cell.classList.contains("adj") && !cell.classList.contains("conflict") && cell.style.background) {
+        cell.style.background = "color-mix(in srgb, " + cell.style.background + " 70%, var(--bg))";
+      }
       el.daysGrid.appendChild(cell);
     }
 
@@ -674,7 +929,7 @@
     removeAdj(loc, key);
     var tipo = el.mTipo.value;
     if (tipo) {
-      var colega = val("mColega"), obs = val("mObs");
+      var colega = corrigirNome(val("mColega")), obs = corrigirFrase(val("mObs"));
       var obj = { tipo: tipo, trabalha: false, colega: "", obs: "", nota: "", link: null };
       if (tipo === "permuta") {
         var cede = val("mCede"), cobre = val("mCobre");
@@ -779,40 +1034,545 @@
     el.delLoc.hidden = state.locais.length <= 1;
   }
 
+  // ---------- correção de escrita (nomes, cargos, unidades) ----------
+  var LIGACAO = { de: 1, da: 1, "do": 1, das: 1, dos: 1, e: 1, em: 1, na: 1, no: 1, nas: 1, nos: 1, para: 1, por: 1, com: 1, a: 1, o: 1, as: 1, os: 1, ao: 1, aos: 1, "à": 1, "às": 1, um: 1, uma: 1, du: 1, di: 1 };
+  var SIGLAS = { ubs: 1, uti: 1, utin: 1, upa: 1, samu: 1, caps: 1, psf: 1, esf: 1, usf: 1, sus: 1, cti: 1, uci: 1, ucinco: 1, pa: 1, ps: 1, hu: 1, hc: 1, cras: 1, creas: 1, iml: 1, pm: 1, pc: 1, prf: 1, pf: 1, gcm: 1, acs: 1, ace: 1, ame: 1, rh: 1, ti: 1, cme: 1, ccih: 1, nir: 1, sadt: 1, hemoba: 1, ii: 1, iii: 1, iv: 1, vi: 1, vii: 1, viii: 1, ix: 1, xi: 1, xii: 1 };
+  delete SIGLAS.ucinco; delete SIGLAS.hemoba;
+  var ACENTOS = {
+    tecnica: "técnica", tecnico: "técnico", medica: "médica", medico: "médico", farmaceutica: "farmacêutica", farmaceutico: "farmacêutico",
+    psicologa: "psicóloga", psicologo: "psicólogo", odontologa: "odontóloga", odontologo: "odontólogo", fonoaudiologa: "fonoaudióloga", fonoaudiologo: "fonoaudiólogo",
+    biomedica: "biomédica", biomedico: "biomédico", bioquimica: "bioquímica", bioquimico: "bioquímico", tecnologa: "tecnóloga", tecnologo: "tecnólogo",
+    veterinaria: "veterinária", veterinario: "veterinário", academica: "acadêmica", academico: "acadêmico", cirurgiao: "cirurgião", cirurgia: "cirurgia",
+    obstetrica: "obstétrica", obstetricia: "obstetrícia", clinica: "clínica", clinico: "clínico", cirurgica: "cirúrgica", cirurgico: "cirúrgico",
+    pediatrica: "pediátrica", pediatrico: "pediátrico", psiquiatrica: "psiquiátrica", psiquiatrico: "psiquiátrico", cardiologica: "cardiológica",
+    hemodialise: "hemodiálise", analise: "análise", farmacia: "farmácia", policlinica: "policlínica", ambulatorio: "ambulatório", laboratorio: "laboratório",
+    seguranca: "segurança", saude: "saúde", ambulancia: "ambulância", emergencia: "emergência", urgencia: "urgência", vigilancia: "vigilância",
+    sanitaria: "sanitária", sanitario: "sanitário", policia: "polícia", penitenciaria: "penitenciária", penitenciario: "penitenciário",
+    carceraria: "carcerária", carcerario: "carcerário", basica: "básica", basico: "básico", servico: "serviço", plantao: "plantão", familia: "família",
+    assistencia: "assistência", residencia: "residência", municipio: "município", transito: "trânsito", pericia: "perícia", necropsia: "necrópsia",
+    agencia: "agência", hospitalar: "hospitalar", unica: "única", unico: "único", area: "área", setor: "setor", nucleo: "núcleo", medio: "médio",
+    sao: "são", joao: "joão", jose: "josé", antonio: "antônio", antonia: "antônia", lucia: "lúcia", marcia: "márcia", marcio: "márcio",
+    fatima: "fátima", julia: "júlia", julio: "júlio", monica: "mônica", sonia: "sônia", vitoria: "vitória", vitor: "vitor", claudia: "cláudia", claudio: "cláudio",
+    flavia: "flávia", flavio: "flávio", patricia: "patrícia", leticia: "letícia", debora: "débora", barbara: "bárbara", andreia: "andréia",
+    simoes: "simões", goncalves: "gonçalves", araujo: "araújo", magalhaes: "magalhães", guimaraes: "guimarães", sebastiao: "sebastião",
+    estevao: "estêvão", damiao: "damião", cicero: "cícero", cicera: "cícera", angela: "ângela", angelica: "angélica", jessica: "jéssica",
+    valeria: "valéria", rogerio: "rogério", sergio: "sérgio", fabio: "fábio", fabiola: "fabíola", lazaro: "lázaro", vinicius: "vinícius",
+    helio: "hélio", ines: "inês", rosangela: "rosângela", elisangela: "elisângela", tania: "tânia", vania: "vânia", lucio: "lúcio",
+    otavio: "otávio", mario: "mário", cesar: "césar", braganca: "bragança", romulo: "rômulo", rubia: "rúbia", katia: "kátia", nubia: "núbia",
+    luciola: "lucíola", conceicao: "conceição", assuncao: "assunção", natalia: "natália", amelia: "amélia", emilia: "emília", aurelio: "aurélio",
+    aurea: "áurea", eugenio: "eugênio", gloria: "glória", ivania: "ivânia", jesus: "jesus", lidia: "lídia", livia: "lívia", lucas: "lucas",
+    marilia: "marília", oliveira: "oliveira", pericles: "péricles", regis: "régis", silverio: "silvério", tercio: "tércio", tulio: "túlio",
+    gracas: "graças", venancio: "venâncio", vinicio: "vinício", zelia: "zélia", eloa: "eloá", caua: "cauã", ana: "ana"
+  };
+  function acentuar(w) {
+    if (ACENTOS[w]) return ACENTOS[w];
+    if (/s$/.test(w) && ACENTOS[w.slice(0, -1)]) return ACENTOS[w.slice(0, -1)] + "s";
+    if (/coes$/.test(w)) return w.replace(/coes$/, "ções");
+    if (/cao$/.test(w)) return w.replace(/cao$/, "ção");
+    return w;
+  }
+  function corrigirNome(texto) {
+    var s = String(texto || "").replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    var tudoMaiusculo = s === s.toUpperCase() && s !== s.toLowerCase();
+    var palavras = s.split(" ");
+    return palavras.map(function (palavra, i) {
+      return palavra.split("-").map(function (p, j) {
+        if (!p) return p;
+        var low = p.toLowerCase();
+        var semAcento = /^[a-z0-9'.]+$/.test(low);
+        if (SIGLAS[low.replace(/\./g, "")]) return p.toUpperCase();
+        if (!tudoMaiusculo && p.length <= 4 && p === p.toUpperCase() && /[A-Z]/.test(p)) return p;
+        if (/^\d/.test(p)) return p;
+        var w = semAcento ? acentuar(low) : low;
+        if (i > 0 && j === 0 && LIGACAO[w]) return w;
+        var misto = !tudoMaiusculo && p !== low && p !== p.toUpperCase();
+        if (misto) return p.charAt(0).toUpperCase() + p.slice(1);
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join("-");
+    }).join(" ");
+  }
+  function corrigirFrase(texto) {
+    var s = String(texto || "").replace(/\s+/g, " ").trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
   // ---------- navegação ----------
-  function showCal() {
+  var VIEWS = ["viewCal", "viewLoc", "viewCfg", "viewStart", "viewPerfil", "viewEdit", "viewAjuda"];
+  var voltarAtual = null;
+  function mostrar(id, modo, voltar) {
+    VIEWS.forEach(function (v) {
+      var e = document.getElementById(v);
+      if (!e) return;
+      e.hidden = v !== id;
+      e.classList.remove("push", "pop");
+    });
+    var alvo = document.getElementById(id);
+    if (modo) { void alvo.offsetWidth; alvo.classList.add(modo); }
+    voltarAtual = voltar || null;
+    window.scrollTo(0, 0);
+  }
+  function showCal(modo) {
     renderSwitcher(); renderCalendar();
-    el.viewLoc.hidden = true; el.viewCfg.hidden = true; el.viewCal.hidden = false; window.scrollTo(0, 0);
+    mostrar("viewCal", modo);
   }
-  function showLoc() {
+  function showLoc(modo) {
     renderLocList();
-    el.viewCal.hidden = true; el.viewCfg.hidden = true; el.viewLoc.hidden = false; window.scrollTo(0, 0);
+    mostrar("viewLoc", modo || "push", function () { showCal("pop"); });
   }
-  function showCfg(id) {
+  var cfgDe = "loc";
+  function showCfg(id, de) {
     var loc = byId(id); if (!loc) return;
-    state.editingId = id; el.cfgTitle.textContent = "Configurar local"; fillCfg(loc);
-    el.viewCal.hidden = true; el.viewLoc.hidden = true; el.viewCfg.hidden = false; window.scrollTo(0, 0);
+    cfgDe = de || "loc";
+    state.editingId = id; el.cfgTitle.textContent = loc.nome === "Novo local" ? "Novo local" : "Configurar local"; fillCfg(loc);
+    el.cfgErro.textContent = "";
+    mostrar("viewCfg", "push", voltarCfg);
+  }
+  function voltarCfg() {
+    var loc = byId(state.editingId);
+    // local novo que ficou sem nome ou sem data é descartado
+    if (loc && (loc.nome === "Novo local" || !loc.start) && state.locais.length > 1) {
+      state.locais = state.locais.filter(function (l) { return l.id !== loc.id; });
+      if (state.activeId === loc.id) state.activeId = state.locais[0].id;
+    }
+    var aindaExiste = byId(state.editingId);
+    if (aindaExiste && aindaExiste.nome !== "Novo local") aindaExiste.nome = corrigirNome(aindaExiste.nome).slice(0, 40);
+    save();
+    if (cfgDe === "perfil") showPerfil("pop"); else showLoc("pop");
+  }
+  function novoLocal(de) {
+    var loc = { id: uid(), nome: "Novo local", cor: nextColor(), start: "", work: 1, off: 1, adj: {} };
+    state.locais.push(loc); save(); showCfg(loc.id, de); el.locName.focus();
   }
 
-  el.switcher.addEventListener("click", showLoc);
-  document.getElementById("openCfg").addEventListener("click", function () { if (state.activeId === "todos") showLoc(); else showCfg(state.activeId); });
-  document.getElementById("closeLoc").addEventListener("click", showCal);
-  document.getElementById("closeCfg").addEventListener("click", function () { save(); showLoc(); });
-
-  document.getElementById("addLoc").addEventListener("click", function () {
-    var loc = { id: uid(), nome: "Novo local", cor: nextColor(), start: todayStr(), work: 1, off: 1, adj: {} };
-    state.locais.push(loc); save(); showCfg(loc.id); el.locName.focus();
-  });
+  el.switcher.addEventListener("click", function () { showLoc("push"); });
+  document.getElementById("openCfg").addEventListener("click", function () { showPerfil("push"); });
+  document.getElementById("closeLoc").addEventListener("click", function () { showCal("pop"); });
+  document.getElementById("closeCfg").addEventListener("click", voltarCfg);
+  document.getElementById("addLoc").addEventListener("click", function () { novoLocal("loc"); });
   document.getElementById("doneCfg").addEventListener("click", function () {
     var loc = byId(state.editingId);
-    if (loc) { var nm = el.locName.value.trim(); loc.nome = nm || ("Local " + state.locais.length); state.activeId = loc.id; save(); }
-    showCal();
+    if (loc) {
+      var nm = el.locName.value.trim();
+      if (!nm) { el.cfgErro.textContent = "Coloque o nome do local."; el.locName.focus(); return; }
+      if (!loc.start) { el.cfgErro.textContent = "Escolha a data de início."; el.startDate.focus(); return; }
+      loc.nome = corrigirNome(nm).slice(0, 40); state.activeId = loc.id; save();
+    }
+    showCal("pop");
   });
   el.delLoc.addEventListener("click", function () {
     if (state.locais.length <= 1) return;
     state.locais = state.locais.filter(function (l) { return l.id !== state.editingId; });
     if (state.activeId === state.editingId) state.activeId = "todos";
-    save(); showLoc();
+    save();
+    if (cfgDe === "perfil") showPerfil("pop"); else showLoc("pop");
+  });
+
+  // voltar arrastando da borda esquerda, como no iPhone
+  var toqueX = null, toqueY = 0;
+  document.addEventListener("touchstart", function (e) {
+    toqueX = null;
+    if (!voltarAtual || !el.crop.hidden || !el.modalBack.hidden || !el.confBack.hidden) return;
+    var t = e.touches[0];
+    if (t.clientX < 28) { toqueX = t.clientX; toqueY = t.clientY; }
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (toqueX === null || !voltarAtual) return;
+    var t = e.changedTouches[0];
+    if (t.clientX - toqueX > 70 && Math.abs(t.clientY - toqueY) < 70) voltarAtual();
+    toqueX = null;
+  }, { passive: true });
+
+  // ---------- aviso rápido ----------
+  var toastT = null;
+  function toast(msg) {
+    el.toast.textContent = msg; el.toast.hidden = false;
+    el.toast.style.animation = "none"; void el.toast.offsetWidth; el.toast.style.animation = "";
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.toast.hidden = true; }, 2000);
+  }
+
+  // ---------- PERFIL ----------
+  var perfil = { nome: "", cargos: [], foto: "" };
+  function carregarPerfil() {
+    try {
+      var o = JSON.parse(localStorage.getItem("minha-escala-perfil") || "{}");
+      perfil.nome = typeof o.nome === "string" ? o.nome : "";
+      perfil.cargos = Array.isArray(o.cargos) ? o.cargos.filter(function (c) { return typeof c === "string"; }) : [];
+      perfil.foto = typeof o.foto === "string" && o.foto.indexOf("data:image/") === 0 ? o.foto : "";
+    } catch (e) {}
+  }
+  function salvarPerfil() {
+    try { localStorage.setItem("minha-escala-perfil", JSON.stringify(perfil)); return true; } catch (e) { return false; }
+  }
+  function iniciais(n) {
+    var p = (n || "").trim().split(/\s+/).filter(Boolean);
+    if (!p.length) return "";
+    return (p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
+  }
+  var ICON_PESSOA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  var ICON_LAPIS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  function pintarAvatar(alvo, dados) {
+    alvo.innerHTML = "";
+    if (dados.foto) { var img = new Image(); img.alt = ""; img.src = dados.foto; alvo.appendChild(img); }
+    else { var ini = iniciais(dados.nome); if (ini) alvo.textContent = ini; else alvo.innerHTML = ICON_PESSOA; }
+  }
+  function renderPerfil() {
+    pintarAvatar(el.pfAvatarIn, perfil);
+    el.pfNome.textContent = perfil.nome || "Toque em Editar perfil para colocar seu nome";
+    el.pfNome.classList.toggle("vazio", !perfil.nome);
+    el.pfCargos.innerHTML = perfil.cargos.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join("");
+
+    el.pfLocais.innerHTML = "";
+    state.locais.forEach(function (l) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "gitem";
+      b.innerHTML = '<span class="dot" style="background:' + l.cor + '"></span><span class="t">' + esc(l.nome) +
+        '<small>Trabalha ' + l.work + ', folga ' + l.off + '</small></span><span class="edit-b">' + ICON_LAPIS + 'editar plantão</span>';
+      b.setAttribute("aria-label", "Editar plantão de " + l.nome);
+      b.addEventListener("click", function () { showCfg(l.id, "perfil"); });
+      el.pfLocais.appendChild(b);
+    });
+    var add = document.createElement("button");
+    add.type = "button"; add.className = "gitem add"; add.textContent = "+ Novo local";
+    add.addEventListener("click", function () { novoLocal("perfil"); });
+    el.pfLocais.appendChild(add);
+
+    el.pfAjuda.innerHTML = "";
+    GUIAS.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "gitem";
+      b.innerHTML = g.ic + '<span class="t">' + g.titulo + '<small>' + g.sub + '</small></span><span class="chev">›</span>';
+      b.addEventListener("click", function () { abrirGuia(g); });
+      el.pfAjuda.appendChild(b);
+    });
+  }
+  function showPerfil(modo) {
+    renderPerfil();
+    mostrar("viewPerfil", modo || "push", function () { showCal("pop"); });
+  }
+  el.pfVoltar.addEventListener("click", function () { showCal("pop"); });
+  el.pfEditar.addEventListener("click", showEdit);
+  el.pfAvatar.addEventListener("click", function () { escolherFoto("perfil"); });
+
+  // ---------- EDITAR PERFIL ----------
+  var rascunho = null;
+  function showEdit() {
+    rascunho = { nome: perfil.nome, cargos: perfil.cargos.slice(), foto: perfil.foto };
+    el.edNome.value = rascunho.nome; el.edCargoIn.value = "";
+    renderEdit();
+    mostrar("viewEdit", "push", cancelarEdit);
+  }
+  function renderEdit() {
+    pintarAvatar(el.edAvatarIn, rascunho);
+    el.edRemFoto.hidden = !rascunho.foto;
+    renderCargos();
+  }
+  function renderCargos() {
+    el.edCargos.innerHTML = "";
+    rascunho.cargos.forEach(function (c, i) {
+      var s = document.createElement("span"); s.className = "chip"; s.textContent = c;
+      var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Tirar " + c);
+      x.addEventListener("click", function () { rascunho.cargos.splice(i, 1); renderCargos(); });
+      s.appendChild(x); el.edCargos.appendChild(s);
+    });
+    el.edCargos.hidden = !rascunho.cargos.length;
+  }
+  function addCargo() {
+    var v = corrigirNome(el.edCargoIn.value).slice(0, 40);
+    if (!v) return;
+    var jaTem = rascunho.cargos.some(function (c) { return c.toLowerCase() === v.toLowerCase(); });
+    if (!jaTem) {
+      if (rascunho.cargos.length >= 6) { toast("Até 6 cargos"); return; }
+      rascunho.cargos.push(v);
+    }
+    el.edCargoIn.value = ""; renderCargos(); el.edCargoIn.focus();
+  }
+  function cancelarEdit() { rascunho = null; showPerfil("pop"); }
+  el.edCargoAdd.addEventListener("click", addCargo);
+  el.edCargoIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addCargo(); } });
+  el.edNome.addEventListener("input", function () { if (rascunho) { rascunho.nome = el.edNome.value; if (!rascunho.foto) pintarAvatar(el.edAvatarIn, rascunho); } });
+  el.edCancelar.addEventListener("click", cancelarEdit);
+  el.edSalvar.addEventListener("click", function () {
+    if (!rascunho) return;
+    if (el.edCargoIn.value.trim()) addCargo();
+    var antes = { nome: perfil.nome, cargos: perfil.cargos, foto: perfil.foto };
+    perfil.nome = corrigirNome(el.edNome.value).slice(0, 60);
+    perfil.cargos = rascunho.cargos.slice();
+    perfil.foto = rascunho.foto;
+    if (!salvarPerfil()) { perfil = antes; toast("Não deu para salvar. Tente outra foto."); return; }
+    rascunho = null;
+    showPerfil("pop");
+    toast("Perfil salvo");
+  });
+  el.edFoto.addEventListener("click", function () { escolherFoto("edit"); });
+  el.edAvatar.addEventListener("click", function () { escolherFoto("edit"); });
+  el.edRemFoto.addEventListener("click", function () { rascunho.foto = ""; renderEdit(); });
+
+  // ---------- FOTO: escolher e ajustar ----------
+  var fotoDestino = "perfil";
+  var crop = { iw: 1, ih: 1, base: 1, z: 1, tx: 0, ty: 0, S: 300, ptrs: {}, d0: null, url: "" };
+  function escolherFoto(destino) { fotoDestino = destino; el.fotoInput.value = ""; el.fotoInput.click(); }
+  el.fotoInput.addEventListener("change", function () {
+    var f = el.fotoInput.files && el.fotoInput.files[0];
+    if (!f) return;
+    if (f.type && f.type.indexOf("image/") !== 0) { toast("Escolha uma imagem"); return; }
+    abrirCrop(URL.createObjectURL(f));
+  });
+  function abrirCrop(url) {
+    crop.url = url;
+    el.crop.hidden = false;
+    el.cropImg.onload = function () {
+      crop.S = el.cropArea.clientWidth;
+      crop.iw = el.cropImg.naturalWidth; crop.ih = el.cropImg.naturalHeight;
+      crop.base = Math.max(crop.S / crop.iw, crop.S / crop.ih);
+      crop.z = 1; crop.tx = 0; crop.ty = 0; el.cropZoom.value = 1;
+      el.cropImg.style.width = crop.iw + "px"; el.cropImg.style.height = crop.ih + "px";
+      aplicarCrop();
+    };
+    el.cropImg.onerror = function () { fecharCrop(); toast("Não consegui abrir essa imagem"); };
+    el.cropImg.src = url;
+  }
+  function aplicarCrop() {
+    var w = crop.iw * crop.base * crop.z, h = crop.ih * crop.base * crop.z;
+    var mx = Math.max(0, (w - crop.S) / 2), my = Math.max(0, (h - crop.S) / 2);
+    crop.tx = Math.min(mx, Math.max(-mx, crop.tx));
+    crop.ty = Math.min(my, Math.max(-my, crop.ty));
+    el.cropImg.style.transform = "translate(-50%,-50%) translate(" + crop.tx + "px," + crop.ty + "px) scale(" + (crop.base * crop.z) + ")";
+  }
+  el.cropArea.addEventListener("pointerdown", function (e) {
+    try { el.cropArea.setPointerCapture(e.pointerId); } catch (x) {}
+    crop.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; crop.d0 = null;
+  });
+  el.cropArea.addEventListener("pointermove", function (e) {
+    var prev = crop.ptrs[e.pointerId]; if (!prev) return;
+    var ids = Object.keys(crop.ptrs);
+    if (ids.length === 1) { crop.tx += e.clientX - prev.x; crop.ty += e.clientY - prev.y; }
+    crop.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (ids.length >= 2) {
+      var a = crop.ptrs[ids[0]], b = crop.ptrs[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (crop.d0) { crop.z = Math.min(4, Math.max(1, crop.z * d / crop.d0)); el.cropZoom.value = crop.z; }
+      crop.d0 = d;
+    }
+    aplicarCrop();
+  });
+  function soltar(e) { delete crop.ptrs[e.pointerId]; crop.d0 = null; }
+  el.cropArea.addEventListener("pointerup", soltar);
+  el.cropArea.addEventListener("pointercancel", soltar);
+  el.cropArea.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    crop.z = Math.min(4, Math.max(1, crop.z * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
+    el.cropZoom.value = crop.z; aplicarCrop();
+  }, { passive: false });
+  el.cropZoom.addEventListener("input", function () { crop.z = +el.cropZoom.value; aplicarCrop(); });
+  function fecharCrop() {
+    el.crop.hidden = true;
+    el.cropImg.removeAttribute("src");
+    if (crop.url) { try { URL.revokeObjectURL(crop.url); } catch (x) {} }
+    crop.url = ""; crop.ptrs = {}; crop.d0 = null;
+  }
+  el.cropCancelar.addEventListener("click", fecharCrop);
+  el.cropUsar.addEventListener("click", function () {
+    var N = 360, k = N / crop.S;
+    var c = document.createElement("canvas"); c.width = N; c.height = N;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, N, N);
+    var s = crop.base * crop.z * k, dw = crop.iw * s, dh = crop.ih * s;
+    ctx.drawImage(el.cropImg, N / 2 + crop.tx * k - dw / 2, N / 2 + crop.ty * k - dh / 2, dw, dh);
+    var data = c.toDataURL("image/jpeg", 0.85);
+    fecharCrop();
+    if (fotoDestino === "edit" && rascunho) { rascunho.foto = data; renderEdit(); return; }
+    var antes = perfil.foto;
+    perfil.foto = data;
+    if (salvarPerfil()) { renderPerfil(); toast("Foto salva"); }
+    else { perfil.foto = antes; toast("Não deu para salvar a foto"); }
+  });
+
+  // ---------- AJUDA ----------
+  function gic(path, fundo, cor) {
+    return '<span class="gic" style="background:' + fundo + ';color:' + cor + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg></span>';
+  }
+  function bolas(lista) { return '<div class="mdots">' + lista.map(function (d) { return '<i class="' + d[1] + '">' + d[0] + '</i>'; }).join("") + '</div>'; }
+  function leg(cor, txt, anel) { return '<span class="mleg"><i style="' + (anel ? "box-shadow:inset 0 0 0 2.5px " + cor : "background:" + cor) + '"></i>' + txt + '</span>'; }
+  var editarMini = '<span class="edit-b">' + ICON_LAPIS + 'editar plantão</span>';
+
+  var POLITICA =
+    '<p class="data">Última atualização: 28 de novembro de 2026</p>' +
+    '<h3>1. Quem somos</h3><p>O Meu Plantão é um aplicativo gratuito para organizar escalas de plantão, desenvolvido por Rafael Rabelo. Esta política segue a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).</p>' +
+    '<h3>2. Quais informações o app usa</h3><ul><li><b>Escala:</b> locais de trabalho, cores, data de início e dias de trabalho e folga.</li><li><b>Ajustes:</b> permutas, plantões extras, passados e remarcados, com datas e observações.</li><li><b>Perfil:</b> seu nome, seus cargos e a foto que você escolher.</li><li><b>Preferências:</b> tema claro, escuro ou automático.</li></ul>' +
+    '<h3>3. Onde essas informações ficam</h3><p>Tudo fica guardado apenas no armazenamento interno do app, no seu celular. Nada é enviado para servidores, nuvem ou terceiros. A foto é reduzida e guardada no próprio aparelho.</p>' +
+    '<h3>4. O que o app não faz</h3><ul><li>Não pede cadastro, e-mail, telefone, CPF ou senha.</li><li>Não coleta localização, contatos ou dados de uso.</li><li>Não usa rastreamento, estatística ou publicidade.</li><li>Não vende, compartilha ou transfere dados.</li></ul>' +
+    '<h3>5. Dados de outras pessoas</h3><p>O nome do colega numa permuta é opcional e fica só no seu aparelho. Anote apenas o necessário.</p>' +
+    '<h3>6. Hospedagem</h3><p>O app é baixado pelo GitHub Pages. Ao abrir o endereço do app, o GitHub pode registrar dados técnicos de acesso, como endereço IP e navegador, conforme a política de privacidade do GitHub. O Meu Plantão não recebe esses registros.</p>' +
+    '<h3>7. Seus direitos</h3><p>Pela LGPD você pode acessar, corrigir e apagar seus dados. Como tudo está no seu aparelho, você faz isso direto no app: corrigindo no perfil, nos locais e no calendário, ou apagando tudo pelo botão abaixo.</p>' +
+    '<h3>8. Segurança e cópias</h3><p>Seus dados ficam protegidos pelo bloqueio do seu celular. Não há cópia na nuvem: ao trocar de aparelho, apagar o app ou limpar os dados do navegador, as informações se perdem.</p>' +
+    '<h3>9. Público</h3><p>O app é destinado a profissionais maiores de 18 anos que trabalham em regime de escala.</p>' +
+    '<h3>10. Mudanças</h3><p>Se o app passar a tratar dados de outra forma, esta política será atualizada antes, com nova data e, quando necessário, um pedido de consentimento.</p>' +
+    '<h3>11. Contato</h3><p>Dúvidas sobre privacidade: rafarabelomkt@gmail.com</p>';
+
+  var GUIAS = [
+    { id: "escala", titulo: "Configurar sua escala", sub: "Data de início e tipo de escala",
+      ic: gic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', "color-mix(in srgb, #1450ff 14%, var(--bg))", "#1450ff"),
+      intro: "Em um minuto o calendário pinta seus plantões sozinho.",
+      passos: [
+        ["Toque em \"editar plantão\" no seu local", "Fica no perfil, em Meus locais.", editarMini],
+        ["Coloque a data de início", "Pode ser a data do seu último plantão. O app calcula o resto.", '<span class="minput">02/11/2026</span>'],
+        ["Escolha o tipo de escala", "Ou ajuste os dias de trabalho e de folga.", '<span class="mchip">12×36</span><span class="mchip">24×48</span><span class="mchip on">24×72</span>'],
+        ["Toque em Concluído", "Seus plantões aparecem no calendário.", bolas([["2", "w"], ["3", ""], ["4", ""], ["5", ""], ["6", "w"], ["7", ""]])]
+      ],
+      cta: "Configurar agora", acao: function () { var l = byId(state.activeId) || state.locais[0]; if (l) showCfg(l.id, "perfil"); } },
+    { id: "permuta", titulo: "Registrar uma permuta", sub: "Quando você troca com um colega",
+      ic: gic('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>', "color-mix(in srgb, #a63ee0 15%, var(--bg))", "#a63ee0"),
+      intro: "Trocou um plantão com um colega? Registre para não esquecer.",
+      passos: [
+        ["Toque no dia do plantão que vai trocar", "Direto no calendário.", bolas([["13", ""], ["14", "w tp"], ["15", ""], ["16", ""], ["17", ""]])],
+        ["Em \"O que mudou?\", escolha Permuta", "", '<span class="minput">Permuta — troquei com um colega</span>'],
+        ["Coloque o colega e as duas datas", "O dia que ele cobre você e o dia que você cobre ele.", '<span class="minput">João</span><span class="minput">14/11</span><span class="minput">17/11</span>'],
+        ["Pronto", "As cores mostram cada lado da troca.", leg("var(--adj)", "Folga por permuta", true) + leg("var(--adj)", "Plantão por permuta")]
+      ],
+      cta: "Abrir o calendário", acao: function () { showCal("pop"); } },
+    { id: "extra", titulo: "Extra, passado ou remarcado", sub: "Quando o plantão muda",
+      ic: gic('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>', "color-mix(in srgb, #f5b000 20%, var(--bg))", "#b77900"),
+      intro: "Quando o plantão sai do combinado, marque no dia.",
+      passos: [
+        ["Toque no dia no calendário", "", bolas([["18", ""], ["19", "tp"], ["20", ""], ["21", ""]])],
+        ["Escolha o que aconteceu", "", '<div class="mopt"><div class="on">Plantão extra — fui convocado</div><div>Passei este plantão — paguei ou cobriram</div><div>Plantão remarcado — mudou de data</div></div>'],
+        ["Salve", "O dia fica roxo e a legenda diz o tipo.", bolas([["18", ""], ["19", "a"], ["20", ""], ["21", ""]])],
+        ["Errou?", "Toque no dia de novo e depois em Remover.", ""]
+      ],
+      cta: "Abrir o calendário", acao: function () { showCal("pop"); } },
+    { id: "locais", titulo: "Trabalhar em mais de um local", sub: "Várias unidades no mesmo app",
+      ic: gic('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', "color-mix(in srgb, #ea580c 15%, var(--bg))", "#ea580c"),
+      intro: "Cada unidade com sua cor e sua escala.",
+      passos: [
+        ["Toque em \"+ Novo local\"", "No perfil, em Meus locais.", '<span class="mchip" style="color:var(--accent)">+ Novo local</span>'],
+        ["Dê nome, cor e escala", "", '<span class="minput">Hospital Regional</span><span class="dot" style="background:#ea580c;width:22px;height:22px"></span>'],
+        ["Troque de local no topo do calendário", "Ou escolha Ver todos juntos.", '<span class="minput"><span class="swatch all" style="margin-right:6px"></span>Todos os locais ▾</span>'],
+        ["Bolinha vermelha é sinal de dois plantões no mesmo dia", "", bolas([["9", ""], ["10", "c"], ["11", ""], ["12", "w"]])]
+      ],
+      cta: "Criar novo local", acao: function () { novoLocal("perfil"); } },
+    { id: "privacidade", titulo: "Privacidade e seus dados", sub: "Onde seus dados ficam e como apagar",
+      ic: gic('<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', "color-mix(in srgb, #16a34a 15%, var(--bg))", "#16803c") }
+  ];
+
+  function abrirGuia(g) {
+    var h = '<div class="g-title">' + g.titulo + '</div>';
+    if (g.id === "privacidade") {
+      h += '<p class="g-intro">Seguindo a LGPD, a Lei Geral de Proteção de Dados.</p>' +
+        '<div class="pv-ok"><div>Seus dados ficam só no seu celular</div><div>Sem cadastro, login ou anúncios</div><div>Ninguém tem acesso à sua escala ou foto</div><div>Você apaga tudo quando quiser</div></div>' +
+        '<button type="button" class="pv-btn" id="pvLer">Ler a política completa</button>' +
+        '<div class="pv-full" id="pvFull" hidden>' + POLITICA + '</div>' +
+        '<button type="button" class="pv-btn perigo" id="pvApagar">Apagar todos os meus dados</button>';
+      el.ajConteudo.innerHTML = h;
+      el.ajCta.hidden = true;
+      document.getElementById("pvLer").addEventListener("click", function () {
+        var f = document.getElementById("pvFull"); f.hidden = !f.hidden;
+        this.textContent = f.hidden ? "Ler a política completa" : "Esconder a política";
+      });
+      document.getElementById("pvApagar").addEventListener("click", function () { el.confBack.hidden = false; });
+    } else {
+      h += '<p class="g-intro">' + g.intro + '</p>';
+      g.passos.forEach(function (p, i) {
+        h += '<div class="g-step"><span class="g-num">' + (i + 1) + '</span><div class="g-body"><b>' + p[0] + '</b>' +
+          (p[1] ? '<span class="s">' + p[1] + '</span>' : "") + (p[2] ? '<div class="mini">' + p[2] + '</div>' : "") + '</div></div>';
+      });
+      el.ajConteudo.innerHTML = h;
+      el.ajCta.hidden = false;
+      el.ajCta.textContent = g.cta;
+      el.ajCta.onclick = g.acao;
+    }
+    mostrar("viewAjuda", "push", function () { showPerfil("pop"); });
+  }
+  el.ajVoltar.addEventListener("click", function () { showPerfil("pop"); });
+
+  // ---------- APAGAR TUDO ----------
+  el.confCancelar.addEventListener("click", function () { el.confBack.hidden = true; });
+  el.confBack.addEventListener("click", function (e) { if (e.target === el.confBack) el.confBack.hidden = true; });
+  el.confApagar.addEventListener("click", function () {
+    try {
+      var ks = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(minha-escala|meu-plantao)/.test(k)) ks.push(k); }
+      ks.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    state.locais = []; state.activeId = "todos"; state.editingId = null;
+    perfil = { nome: "", cargos: [], foto: "" };
+    el.confBack.hidden = true;
+    applyTheme("auto");
+    showStart();
+    toast("Tudo apagado");
+  });
+
+  // ---------- PRIMEIRO ACESSO ----------
+  var FORMATOS = PRESETS.concat([{ nome: "Personalizado", custom: true }]);
+  var st = { formato: null, work: 1, off: 1 };
+  function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
+  function showStart() {
+    el.stNome.value = ""; el.stData.value = "";
+    st.formato = null; st.work = 1; st.off = 1;
+    el.stErro.textContent = "";
+    renderStart();
+    mostrar("viewStart");
+  }
+  function renderStart() {
+    el.stFormatos.innerHTML = "";
+    FORMATOS.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "preset" + (st.formato === f.nome ? " active" : ""); b.textContent = f.nome;
+      b.addEventListener("click", function () {
+        st.formato = f.nome;
+        if (!f.custom) { st.work = f.work; st.off = f.off; }
+        renderStart();
+      });
+      el.stFormatos.appendChild(b);
+    });
+    el.stCustom.hidden = st.formato !== "Personalizado";
+    el.stWork.textContent = st.work; el.stOff.textContent = st.off;
+    renderResumo();
+  }
+  function renderResumo() {
+    var nome = el.stNome.value.trim(), data = el.stData.value;
+    el.stConfirmar.disabled = !(nome && data && st.formato);
+    if (!st.formato) { el.stResumo.hidden = true; return; }
+    var h = '<b>Você trabalha ' + plural(st.work, "dia", "dias") + ' e folga ' + plural(st.off, "dia", "dias") + '.</b>';
+    if (data) {
+      var tmp = { start: data, work: st.work, off: st.off };
+      var t = keyParts(todayStr()), base = Date.UTC(t.y, t.m, t.d), prox = null, faixa = "";
+      for (var i = 0; i < 60; i++) {
+        var dt = new Date(base + i * DAY), y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
+        var w = isWork(tmp, y, m, d);
+        if (w && prox === null) prox = i === 0 ? "hoje" : i === 1 ? "amanhã" : d + " de " + MESES[m];
+        if (i < 14) faixa += '<i class="' + (w ? "w" : "") + (i === 0 ? " h" : "") + '">' + d + '</i>';
+      }
+      if (prox) h += '<span class="s">Próximo plantão: ' + prox + (nome ? ", na " + esc(corrigirNome(nome)) : "") + '.</span>';
+      h += '<div class="st-strip">' + faixa + '</div>';
+    } else {
+      h += '<span class="s">Coloque a data de início para ver seus próximos plantões.</span>';
+    }
+    el.stResumo.innerHTML = h;
+    el.stResumo.hidden = false;
+  }
+  el.stNome.addEventListener("input", renderResumo);
+  el.stData.addEventListener("change", renderResumo);
+  el.stData.addEventListener("input", renderResumo);
+  document.querySelectorAll(".st-num button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-st"), d = +b.getAttribute("data-d");
+      if (k === "work") st.work = Math.max(1, Math.min(60, st.work + d)); else st.off = Math.max(0, Math.min(60, st.off + d));
+      el.stWork.textContent = st.work; el.stOff.textContent = st.off;
+      renderResumo();
+    });
+  });
+  el.stConfirmar.addEventListener("click", function () {
+    var nome = el.stNome.value.trim(), data = el.stData.value;
+    if (!nome) { el.stErro.textContent = "Coloque o nome da unidade."; return; }
+    if (!data) { el.stErro.textContent = "Escolha a data de início."; return; }
+    if (!st.formato) { el.stErro.textContent = "Escolha o formato da escala."; return; }
+    var loc = { id: uid(), nome: corrigirNome(nome).slice(0, 40), cor: COLORS[0], start: data, work: st.work, off: st.off, adj: {} };
+    state.locais = [loc]; state.activeId = loc.id; save();
+    var t = keyParts(todayStr()); state.viewY = t.y; state.viewM = t.m;
+    showCal("push");
+    toast("Plantão cadastrado");
   });
 
   el.locName.addEventListener("input", function () { var loc = byId(state.editingId); if (loc) { loc.nome = el.locName.value.trim() || "Novo local"; save(); } });
@@ -858,10 +1618,17 @@
       localStorage.setItem("minha-escala-cor-azul", "1");
     }
   } catch (e) {}
-  if (!state.locais.length) {
-    state.locais = [{ id: uid(), nome: "Meu plantão", cor: COLORS[0], start: todayStr(), work: 1, off: 1, adj: {} }];
-    state.activeId = state.locais[0].id; save();
-  }
+  carregarPerfil();
+  (function padronizarSalvos() {
+    state.locais.forEach(function (l) {
+      if (l.nome && l.nome !== "Novo local") l.nome = corrigirNome(l.nome);
+      Object.keys(l.adj || {}).forEach(function (k) { var a = l.adj[k]; if (a.colega) a.colega = corrigirNome(a.colega); });
+    });
+    perfil.nome = corrigirNome(perfil.nome);
+    perfil.cargos = perfil.cargos.map(corrigirNome);
+    if (state.locais.length) save();
+    salvarPerfil();
+  })();
   var now = new Date();
   state.viewY = now.getFullYear(); state.viewM = now.getMonth();
   // uma vez só: todo mundo volta a seguir o tema do celular (claro ou escuro)
@@ -872,7 +1639,7 @@
     }
   } catch (e) {}
   applyTheme(readTheme());
-  showCal();
+  if (!state.locais.length) showStart(); else showCal();
 
   // abertura: roda a cada abertura do app do zero; minimizar e voltar não repete
   var splash = document.getElementById("splash");
