@@ -2204,7 +2204,7 @@
         (ex.adic.on ? pctHtml("extra", ex.adic) : "") + '</div>';
     }
     if (r.avisos.length) h += '<div class="h-aviso">Coloque o valor de <b>' + r.avisos.map(esc).join(", ") + '</b> para entrar na conta.</div>';
-    if (r.aprox) h += '<div class="g-warn">Valor do adicional noturno estimado. Confira o valor real com o RH do seu órgão.</div>';
+    h += avisoGanhos(r.aprox);
     if (G.tipo !== "salario") h += '<button type="button" class="g-btn g-sec" data-acao="extra">+ Plantão extra</button>';
     h += '<button type="button" class="g-btn" data-acao="extrato">Ver extrato</button>';
     if (G.tipo === "salario") h += '<p class="g-mini" style="text-align:center">Recebe algum plantão extra à parte? Troque para "Os dois".</p>';
@@ -2334,7 +2334,7 @@
     }).join("") : '<div class="g-l"><span>Nada lançado neste mês</span><b>—</b></div>') +
       '<div class="g-l tt"><span>Total' + (x.aprox ? " aproximado" : "") + '</span><b>' + (x.aprox ? "≈ " : "") + reais(x.total) + '</b></div></div>' +
       '<p class="g-mini">' + esc(x.info || "") + (x.salvoEm ? " · Salvo em " + fmtKey(x.salvoEm) : "") + '</p>' +
-      (x.aprox ? '<div class="g-warn">Valor do adicional noturno estimado. Confira o valor real com o RH do seu órgão.</div>' : '') +
+      avisoGanhos(x.aprox) +
       '<div class="g-btns"><button type="button" class="g-btn g-sec" id="exCompartilhar">Compartilhar</button>' +
       (x.salvoEm ? '<button type="button" class="g-btn perigo" id="exApagar">Apagar</button>' : '<button type="button" class="g-btn" id="exSalvar">Salvar extrato</button>') + '</div>';
     el.exConteudo.innerHTML = h;
@@ -2362,9 +2362,17 @@
   el.gConfOk.addEventListener("click", function () { el.gConfBack.hidden = true; if (gConfAcao) gConfAcao(); gConfAcao = null; });
   el.gConfBack.addEventListener("click", function (e) { if (e.target === el.gConfBack) el.gConfBack.hidden = true; });
 
+  function avisoTexto(aprox) {
+    return [aprox ? "Valor do adicional noturno estimado." : "Valor estimado.",
+      "O valor real pode mudar por leis e regras do seu órgão,", "atestados, faltas ou licenças. Confira com o RH."];
+  }
+  function avisoGanhos(aprox) {
+    return '<div class="g-warn">' + (aprox ? "<b>Valor do adicional noturno estimado.</b>" : "<b>Valor estimado.</b>") +
+      ' O valor real pode mudar por leis e regras do seu órgão, atestados, faltas ou licenças. Confira com o RH.</div>';
+  }
   function compartilharExtrato() {
     var x = extratoAtual, W = 1080, pad2 = 80, lh = 92;
-    var Hh = 360 + x.linhas.length * lh + 260 + (x.aprox ? 90 : 0);
+    var Hh = 360 + x.linhas.length * lh + 260 + 170;
     var c = document.createElement("canvas"); c.width = W; c.height = Hh;
     var g = c.getContext("2d");
     g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, Hh);
@@ -2385,7 +2393,8 @@
     g.textAlign = "left"; g.fillStyle = "#0b0b0c"; g.font = "800 48px -apple-system, system-ui, sans-serif"; g.fillText("Total" + (x.aprox ? " aproximado" : ""), pad2, yy + 40);
     g.textAlign = "right"; g.fillText((x.aprox ? "≈ " : "") + reais(x.total), W - pad2, yy + 40);
     yy += 120;
-    if (x.aprox) { g.textAlign = "left"; g.fillStyle = "#6b4b00"; g.font = "500 30px -apple-system, system-ui, sans-serif"; g.fillText("Adicional noturno estimado. Confira com o RH do seu órgão.", pad2, yy); yy += 90; }
+    g.textAlign = "left"; g.fillStyle = "#6b4b00"; g.font = "500 28px -apple-system, system-ui, sans-serif";
+    avisoTexto(x.aprox).forEach(function (s, i) { g.fillText(s, pad2, yy + i * 40); }); yy += 170;
     g.textAlign = "left"; g.fillStyle = "#1450ff"; g.font = "900 44px 'MP Redonda', -apple-system, system-ui, sans-serif"; g.fillText("meu plantão", pad2, Hh - 70);
     g.textAlign = "right"; g.fillStyle = "#8e8e93"; g.font = "600 28px -apple-system, system-ui, sans-serif"; g.fillText("O aplicativo auxiliar do plantonista.", W - pad2, Hh - 74);
     c.toBlob(function (blob) {
