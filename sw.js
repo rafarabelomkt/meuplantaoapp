@@ -1,6 +1,7 @@
 // Guarda o app no celular para abrir mesmo sem internet.
+// Com internet, sempre busca a versão mais nova; sem internet, usa a cópia guardada.
 // Ao publicar uma versão nova, troque o número abaixo.
-const VERSAO = "meu-plantao-v1";
+const VERSAO = "meu-plantao-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
@@ -12,7 +13,7 @@ const ARQUIVOS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)));
+  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: "reload" })))));
   self.skipWaiting();
 });
 
@@ -23,20 +24,17 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
-// Abre o que está guardado na hora e, em segundo plano, busca a versão nova para a próxima abertura.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     caches.open(VERSAO).then((cache) =>
-      cache.match(e.request, { ignoreSearch: true }).then((guardado) => {
-        const daRede = fetch(e.request)
-          .then((resp) => {
-            if (resp && resp.ok && new URL(e.request.url).origin === location.origin) cache.put(e.request, resp.clone());
-            return resp;
-          })
-          .catch(() => guardado);
-        return guardado || daRede;
-      })
+      fetch(e.request, { cache: "no-cache" })
+        .then((resp) => {
+          if (resp && resp.ok) cache.put(e.request, resp.clone());
+          return resp;
+        })
+        .catch(() => cache.match(e.request, { ignoreSearch: true }).then((g) => g || cache.match("./index.html")))
     )
   );
 });

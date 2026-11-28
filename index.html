@@ -322,7 +322,7 @@
       <div class="seg" id="themeSeg">
         <button data-th="light">Claro</button>
         <button data-th="dark">Escuro</button>
-        <button data-th="auto">Auto</button>
+        <button data-th="auto">Automático</button>
       </div>
     </div>
     <p class="help-note"><b>Teve permuta, plantão extra ou mudança?</b> Volte ao calendário e toque em cima da data para ajustar.</p>
@@ -864,6 +864,13 @@
   }
   var now = new Date();
   state.viewY = now.getFullYear(); state.viewM = now.getMonth();
+  // uma vez só: todo mundo volta a seguir o tema do celular (claro ou escuro)
+  try {
+    if (!localStorage.getItem("minha-escala-tema-auto")) {
+      localStorage.removeItem("minha-escala-tema");
+      localStorage.setItem("minha-escala-tema-auto", "1");
+    }
+  } catch (e) {}
   applyTheme(readTheme());
   showCal();
 
@@ -927,7 +934,11 @@
 (function () {
   "use strict";
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update().catch(function () {}); });
+      }).catch(function () {});
+    });
   }
 
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
