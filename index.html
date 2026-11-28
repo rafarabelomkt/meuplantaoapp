@@ -112,6 +112,12 @@
 
   @keyframes dayin { from { opacity: 0; transform: translateY(14px) scale(.82); } to { transform: none; } }
   #daysGrid .day:not(.empty) { animation: dayin .5s cubic-bezier(.2,.8,.25,1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+  /* troca de mês: o calendário desliza para o lado */
+  @keyframes mesVai { from { opacity: 0; transform: translateX(44px); } to { transform: none; } }
+  @keyframes mesVolta { from { opacity: 0; transform: translateX(-44px); } to { transform: none; } }
+  #daysGrid.vai .day:not(.empty) { animation: mesVai .3s cubic-bezier(.2,.8,.25,1) both; animation-delay: 0s; }
+  #daysGrid.volta .day:not(.empty) { animation: mesVolta .3s cubic-bezier(.2,.8,.25,1) both; animation-delay: 0s; }
+  #viewCal { touch-action: pan-y; }
   @keyframes fadeup { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { #daysGrid .day, .cal-nav { animation: none !important; } }
 
@@ -1594,8 +1600,35 @@
     });
   });
 
-  document.getElementById("prevM").addEventListener("click", function () { state.viewM--; if (state.viewM < 0) { state.viewM = 11; state.viewY--; } renderCalendar(); });
-  document.getElementById("nextM").addEventListener("click", function () { state.viewM++; if (state.viewM > 11) { state.viewM = 0; state.viewY++; } renderCalendar(); });
+  // trocar de mês: pelas setinhas ou arrastando o dedo para o lado
+  var mesT = null;
+  function mudarMes(delta) {
+    state.viewM += delta;
+    if (state.viewM < 0) { state.viewM = 11; state.viewY--; }
+    if (state.viewM > 11) { state.viewM = 0; state.viewY++; }
+    el.daysGrid.classList.remove("vai", "volta");
+    void el.daysGrid.offsetWidth;
+    el.daysGrid.classList.add(delta > 0 ? "vai" : "volta");
+    renderCalendar();
+    clearTimeout(mesT);
+    mesT = setTimeout(function () { el.daysGrid.classList.remove("vai", "volta"); }, 450);
+  }
+  document.getElementById("prevM").addEventListener("click", function () { mudarMes(-1); });
+  document.getElementById("nextM").addEventListener("click", function () { mudarMes(1); });
+  var arrX = null, arrY = 0, arrT = 0;
+  el.viewCal.addEventListener("touchstart", function (e) {
+    arrX = null;
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0];
+    if (t.clientX < 28) return;
+    arrX = t.clientX; arrY = t.clientY; arrT = Date.now();
+  }, { passive: true });
+  el.viewCal.addEventListener("touchend", function (e) {
+    if (arrX === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - arrX, dy = t.clientY - arrY;
+    arrX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - arrT < 900) mudarMes(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   // tema
   var seg = document.getElementById("themeSeg");
