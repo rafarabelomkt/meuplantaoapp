@@ -2161,6 +2161,7 @@
           (x.dif === 0 ? "igual" : (x.dif > 0 ? "+" : "−") + fmtDur(Math.abs(x.dif))) + '</b></div>';
       }).join("") + '</div>';
     }
+    h += '<div class="g-warn"><b>Horas estimadas.</b> O cálculo segue a regra geral da lei, de forma simplificada. Confira com o RH do seu órgão se as horas estão certas.</div>';
     el.hConteudo.innerHTML = h;
   }
   document.getElementById("hPrev").addEventListener("click", function () { hM--; if (hM < 0) { hM = 11; hY--; } renderHoras(); });
@@ -2326,29 +2327,15 @@
     var tg = tempoMes(gY, gM);
     h += '<div class="g-tipo">' + (tg < 0 ? "Você recebeu" : "Você recebe") + ': <b>' + nomes[G.tipo] + '</b> <button type="button" class="g-link" data-acao="trocar">trocar</button></div>';
 
-    h += '<div class="tot g-tot"><small>' + (r.aprox ? "TOTAL APROXIMADO DE " : tg < 0 ? "TOTAL DE " : "PREVISTO PARA ") + MESES[gM].toUpperCase() + '</small><b>' + (r.aprox ? "≈ " : "") + reaisCurto(r.total) + '</b>' +
-      (G.tipo === "plantao" && tg === 0 ? '<span>Até hoje: ' + reaisCurto(r.ate) + '</span>' : '<span>' + plural(r.plantoes, "plantão", "plantões") + ' · ' + fmtDur(r.min) + ' no mês</span>') + '</div>';
-
     if (G.tipo === "salario" || G.tipo === "ambos") {
       var slSel = localDoSalario();
-      h += '<div class="g-blk"><div class="g-h">💼 Salário</div>' +
+      h += '<div class="g-blk"><div class="g-h">Salário</div>' +
         (state.locais.length > 1 ? '<div class="g-row"><span>Salário de qual local?</span></div><div class="presets" style="margin:-2px 0 6px">' + state.locais.map(function (l) {
           return '<button type="button" class="preset' + (l.id === slSel ? " active" : "") + '" data-salloc="' + l.id + '">' + esc(l.nome) + '</button>'; }).join("") + '</div>' : '') +
         '<div class="g-row"><span>Salário mensal</span>' + valorHtml("salario", G.salario, "Ex.: 4.200") + '</div>' +
         '<div class="g-row g-q"><span>Recebe adicional noturno' + (G.tipo === "ambos" ? " no salário" : "") + '?</span>' + ynHtml("sal", G.adicSal.on) + '</div>' +
         '<p class="g-mini">Se o seu salário é subsídio (parcela única) e já inclui o adicional noturno, marque Não.</p>' +
         (G.adicSal.on ? pctHtml("sal", G.adicSal) : "") + '</div>';
-      var semHor = state.locais.filter(function (l) { return l.start && !horarioDe(l, "P") && !horarioDe(l, "N"); });
-      if (G.salario && r.sal && semHor.length && !r.sal.horas) {
-        h += '<div class="h-aviso">Para calcular quanto seu salário dá <b>por hora</b>' + (G.adicSal.on ? ' e o <b>adicional noturno</b>' : '') +
-          ', falta colocar o horário do seu plantão em <b>' + esc(semHor[0].nome) + '</b>.' +
-          '<button type="button" class="g-btn" data-acao="horario" data-loc="' + semHor[0].id + '">Colocar o horário</button></div>';
-      } else if (G.salario && r.sal) {
-        h += '<div class="g-card azul"><small>SEU SALÁRIO ' + (tg < 0 ? "DEU" : "DÁ") + '</small><b>' + reais(r.sal.porHora) + '</b><span>por hora trabalhada · ' + reaisCurto(r.sal.porPlantao) + ' por plantão</span></div>';
-        if (G.adicSal.on && r.sal.adic) h += '<div class="g-card noite"><small>SEU ADICIONAL NOTURNO ' + (tg < 0 ? "DEU" : "DÁ") + '</small><b>≈ ' + reais(r.sal.adicHora) + '</b><span>por hora noturna · ≈ ' + reaisCurto(r.sal.n ? r.sal.adic / r.sal.n : 0) + ' por plantão</span></div>';
-      }
-      h += '<div class="h-card"><div class="h-k"><span>Plantões em ' + MESES[gM] + '</span><b>' + (r.sal ? r.sal.n : 0) + '</b></div><div class="h-k"><span>Horas em ' + MESES[gM] + '</span><b>' + fmtDur((r.sal ? r.sal.horas : 0) * 60) + '</b></div>' +
-        (r.sal && r.sal.not ? '<div class="h-k"><span>Horas noturnas (22h às 5h)</span><b>' + fmtDur(r.sal.not * 60) + '</b></div>' : '') + '</div>';
     }
     if (G.tipo === "plantao") {
       state.locais.forEach(function (l) {
@@ -2364,7 +2351,7 @@
     }
     if (G.tipo === "ambos") {
       var ex = G.extra;
-      h += '<div class="g-blk"><div class="g-h">➕ Plantões extras</div>' +
+      h += '<div class="g-blk"><div class="g-h">Plantões extras</div>' +
         '<div class="g-row"><span>Recebo</span><span class="seg g-seg" data-modoval="extra"><button type="button" data-v="plantao" class="' + (ex.modo !== "hora" ? "active" : "") + '">Por plantão</button><button type="button" data-v="hora" class="' + (ex.modo === "hora" ? "active" : "") + '">Por hora</button></span></div>' +
         '<div class="g-row"><span>Valor ' + (ex.modo === "hora" ? "da hora" : "do extra") + '</span>' + valorHtml("extra", ex.valor) + '</div>' +
         '<div class="g-row g-q"><span>Recebe adicional noturno nos extras?</span>' + ynHtml("extra", ex.adic.on) + '</div>' +
@@ -2372,6 +2359,22 @@
         (ex.adic.on ? pctHtml("extra", ex.adic) : "") + '</div>';
     }
     if (r.avisos.length) h += '<div class="h-aviso">Coloque o valor de <b>' + r.avisos.map(esc).join(", ") + '</b> para entrar na conta.</div>';
+    h += '<div class="tot g-tot"><small>' + (r.aprox ? "TOTAL APROXIMADO DE " : tg < 0 ? "TOTAL DE " : "PREVISTO PARA ") + MESES[gM].toUpperCase() + '</small><b>' + (r.aprox ? "≈ " : "") + reaisCurto(r.total) + '</b>' +
+      (G.tipo === "plantao" && tg === 0 ? '<span>Até hoje: ' + reaisCurto(r.ate) + '</span>' : '<span>' + plural(r.plantoes, "plantão", "plantões") + ' · ' + fmtDur(r.min) + ' no mês</span>') + '</div>';
+
+    if (G.tipo === "salario" || G.tipo === "ambos") {
+      var semHor = state.locais.filter(function (l) { return l.start && !horarioDe(l, "P") && !horarioDe(l, "N"); });
+      if (G.salario && r.sal && semHor.length && !r.sal.horas) {
+        h += '<div class="h-aviso">Para calcular quanto seu salário dá <b>por hora</b>' + (G.adicSal.on ? ' e o <b>adicional noturno</b>' : '') +
+          ', falta colocar o horário do seu plantão em <b>' + esc(semHor[0].nome) + '</b>.' +
+          '<button type="button" class="g-btn" data-acao="horario" data-loc="' + semHor[0].id + '">Colocar o horário</button></div>';
+      } else if (G.salario && r.sal) {
+        h += '<div class="g-card azul"><small>SEU SALÁRIO ' + (tg < 0 ? "DEU" : "DÁ") + '</small><b>' + reaisCurto(r.sal.porPlantao) + '</b><span>por plantão · ' + reais(r.sal.porHora) + ' por hora trabalhada</span></div>';
+        if (G.adicSal.on && r.sal.adic) h += '<div class="g-card noite"><small>SEU ADICIONAL NOTURNO ' + (tg < 0 ? "DEU" : "DÁ") + '</small><b>≈ ' + reaisCurto(r.sal.n ? r.sal.adic / r.sal.n : 0) + '</b><span>por plantão · ≈ ' + reais(r.sal.adicHora) + ' por hora noturna</span></div>';
+      }
+      h += '<div class="h-card"><div class="h-k"><span>Plantões em ' + MESES[gM] + '</span><b>' + (r.sal ? r.sal.n : 0) + '</b></div><div class="h-k"><span>Horas em ' + MESES[gM] + '</span><b>' + fmtDur((r.sal ? r.sal.horas : 0) * 60) + '</b></div>' +
+        (r.sal && r.sal.not ? '<div class="h-k"><span>Horas noturnas (22h às 5h)</span><b>' + fmtDur(r.sal.not * 60) + '</b></div>' : '') + '</div>';
+    }
     h += avisoGanhos(r.aprox);
     if (G.tipo !== "salario") h += '<button type="button" class="g-btn g-sec" data-acao="extra">+ Plantão extra</button>';
     h += '<button type="button" class="g-btn" data-acao="extrato">Ver extrato</button>';
