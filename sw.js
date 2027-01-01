@@ -2,7 +2,7 @@
 // A página tenta a versão nova por até 3 segundos; sem resposta (sem internet, sinal fraco,
 // Wi-Fi sem conexão), abre na hora a cópia guardada. O resto abre da cópia e se atualiza por trás.
 // Ao publicar uma versão nova, troque o número abaixo.
-const VERSAO = "meu-plantao-v22";
+const VERSAO = "meu-plantao-v23";
 const ESPERA = 3000;
 const ARQUIVOS = [
   "./",
@@ -11,6 +11,7 @@ const ARQUIVOS = [
   "./privacidade.html",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-maskable-512.png",
   "./icon.svg",
   "./apple-touch-icon.png",
   "./favicon-32.png"

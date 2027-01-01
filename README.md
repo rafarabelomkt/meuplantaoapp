@@ -27,4 +27,4 @@ Quem já tem o app instalado recebe a versão nova na próxima vez que abrir.
 - `index.html`: o aplicativo inteiro.
 - `manifest.webmanifest`: nome, cores e ícones usados na instalação.
 - `sw.js`: guarda o app no celular para funcionar sem internet.
-- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`: ícones da tela inicial.
+- `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (Android), `apple-touch-icon.png`, `favicon-32.png`, `icon.svg`: ícones da tela inicial.
